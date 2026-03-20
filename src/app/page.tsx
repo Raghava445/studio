@@ -58,7 +58,11 @@ import {
   Globe as GlobeIcon,
   Database as MasterIcon,
   Download as DownloadIcon,
-  ChevronRight as ArrowIcon
+  ChevronRight as ArrowIcon,
+  Search as SearchIcon,
+  FileText as FileIcon,
+  History as HistoryIcon,
+  MapPin as MapIcon
 } from "lucide-react";
 
 export default function FactoryIQPortal() {
@@ -450,91 +454,91 @@ export default function FactoryIQPortal() {
 
       case "quality":
         return (
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 animate-in fade-in slide-in-from-right duration-700">
-            <Card className="xl:col-span-8 border-slate-200/60 shadow-sm bg-white overflow-hidden">
-              <div className="flex flex-row items-center justify-between border-b bg-slate-50/50 p-4">
-                <div className="space-y-1">
-                  <h3 className="text-xl font-bold text-slate-900 font-headline">NCR & CAPA Quality Ledger</h3>
-                  <p className="text-xs font-body text-slate-500">Real-time exception tracking and remediation workflows.</p>
+          <div className="space-y-6 animate-in fade-in slide-in-from-right duration-700">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+              <div className="xl:col-span-8 space-y-4">
+                <div className="flex items-center justify-between px-1">
+                  <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-500 font-headline">Structural Exception Ledger</h3>
+                  <Badge className="bg-primary/10 text-primary text-[8px] border-none">Live Trace Active</Badge>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {QUALITY_EVENTS.map(event => (
+                    <Card key={event.id} className="border-slate-200/60 shadow-sm hover:border-primary/40 transition-all group bg-white">
+                      <div className={cn(
+                        "h-1 w-full rounded-t-lg",
+                        event.severity === 'High' ? "bg-destructive" : "bg-primary"
+                      )} />
+                      <CardContent className="p-4 space-y-3">
+                        <div className="flex justify-between items-start">
+                          <div className="space-y-1">
+                            <span className="font-mono text-[9px] font-black text-primary">{event.id}</span>
+                            <h4 className="font-bold text-slate-900 text-sm leading-tight font-body">{event.description}</h4>
+                          </div>
+                          <Badge className={cn(
+                            "text-[8px] font-black uppercase px-2",
+                            event.severity === 'High' ? "bg-destructive text-white" : "bg-primary text-white"
+                          )}>{event.severity}</Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-[10px] pt-2 border-t border-slate-50">
+                          <div className="flex items-center gap-2 text-slate-500 font-bold uppercase tracking-tighter">
+                            <HistoryIcon className="size-3" /> {event.date}
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Badge variant="outline" className="text-[8px] font-bold uppercase border-slate-100 text-slate-500">{event.status}</Badge>
+                            <Button variant="ghost" size="sm" className="h-6 text-[9px] font-black uppercase text-primary hover:bg-primary/5 px-2" onClick={() => toast({ title: "Evidence Trace", description: `Loading technical logs for ${event.id}...` })}>
+                              Trace
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
                 </div>
               </div>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Event ID</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Severity</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Description</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Status</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500 text-right pr-6 font-body">Trace</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {QUALITY_EVENTS.map(event => (
-                    <TableRow key={event.id} className="hover:bg-slate-50/50 transition-colors">
-                      <TableCell className="font-mono text-[10px] font-black text-primary">{event.id}</TableCell>
-                      <TableCell>
-                        <Badge className={cn(
-                          "text-[8px] font-black px-1.5 uppercase border-none",
-                          event.severity === 'High' ? "bg-destructive text-white" : "bg-primary text-white"
-                        )}>{event.severity}</Badge>
-                      </TableCell>
-                      <TableCell className="max-w-[300px] truncate font-bold text-slate-800 text-xs font-body">{event.description}</TableCell>
-                      <TableCell>
-                        <Badge variant="outline" className="text-[8px] font-bold border-slate-200 text-slate-600 font-body uppercase">{event.status}</Badge>
-                      </TableCell>
-                      <TableCell className="text-right pr-6">
-                        <Button variant="ghost" size="sm" className="h-8 text-[10px] font-bold text-slate-500 hover:text-primary" onClick={() => toast({ title: "Evidence Trace", description: `Loading technical logs for ${event.id}...` })}>
-                          View
-                        </Button>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </Card>
 
-            <div className="xl:col-span-4 space-y-6">
-              <Card className="border-slate-200/60 bg-white shadow-sm overflow-hidden">
-                <div className="p-4 border-b bg-slate-50/50">
-                  <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 font-headline">Severity Pareto</h3>
-                </div>
-                <div className="p-6">
-                  <div className="h-[200px] w-full">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie
-                          data={[
-                            { name: 'High', value: QUALITY_EVENTS.filter(e => e.severity === 'High').length },
-                            { name: 'Med', value: QUALITY_EVENTS.filter(e => e.severity === 'Medium').length },
-                            { name: 'Low', value: QUALITY_EVENTS.filter(e => e.severity === 'Low').length },
-                          ]}
-                          cx="50%"
-                          cy="50%"
-                          innerRadius={50}
-                          outerRadius={70}
-                          paddingAngle={5}
-                          dataKey="value"
-                        >
-                          <Cell fill="hsl(var(--destructive))" />
-                          <Cell fill="hsl(var(--primary))" />
-                          <Cell fill="hsl(var(--accent))" />
-                        </Pie>
-                        <RechartsTooltip />
-                      </PieChart>
-                    </ResponsiveContainer>
+              <div className="xl:col-span-4 space-y-6">
+                <Card className="border-slate-200/60 bg-white shadow-sm overflow-hidden">
+                  <div className="p-4 border-b bg-slate-50/50">
+                    <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 font-headline">Severity Pareto</h3>
                   </div>
-                </div>
-              </Card>
+                  <div className="p-6">
+                    <div className="h-[200px] w-full">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie
+                            data={[
+                              { name: 'High', value: QUALITY_EVENTS.filter(e => e.severity === 'High').length },
+                              { name: 'Med', value: QUALITY_EVENTS.filter(e => e.severity === 'Medium').length },
+                              { name: 'Low', value: QUALITY_EVENTS.filter(e => e.severity === 'Low').length },
+                            ]}
+                            cx="50%"
+                            cy="50%"
+                            innerRadius={50}
+                            outerRadius={70}
+                            paddingAngle={5}
+                            dataKey="value"
+                          >
+                            <Cell fill="hsl(var(--destructive))" />
+                            <Cell fill="hsl(var(--primary))" />
+                            <Cell fill="hsl(var(--accent))" />
+                          </Pie>
+                          <RechartsTooltip />
+                        </PieChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+                </Card>
 
-              <Card className="border-slate-200/60 bg-white shadow-sm overflow-hidden">
-                <div className="p-4 border-b bg-slate-50/50">
-                  <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 font-headline">Audit Success Rate</h3>
-                </div>
-                <div className="p-6 flex flex-col items-center justify-center">
-                  <div className="text-4xl font-black text-emerald-600 font-headline">94.8%</div>
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">YTD Aggregate Compliance</p>
-                </div>
-              </Card>
+                <Card className="border-slate-200/60 bg-white shadow-sm overflow-hidden">
+                  <div className="p-4 border-b bg-slate-50/50">
+                    <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 font-headline">Audit Success Rate</h3>
+                  </div>
+                  <div className="p-6 flex flex-col items-center justify-center">
+                    <div className="text-4xl font-black text-emerald-600 font-headline">94.8%</div>
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">YTD Aggregate Compliance</p>
+                  </div>
+                </Card>
+              </div>
             </div>
           </div>
         );
@@ -543,18 +547,21 @@ export default function FactoryIQPortal() {
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-right duration-700">
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-              <Card className="xl:col-span-8 border-slate-200/60 shadow-sm overflow-hidden bg-white">
-                <div className="flex flex-row items-center justify-between border-b p-4 bg-slate-50/50">
-                  <h3 className="text-xl font-bold text-slate-900 font-headline">Inventory & Material Master</h3>
+              <div className="xl:col-span-8 space-y-4">
+                <div className="flex items-center justify-between px-1">
+                  <div className="space-y-1">
+                    <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-500 font-headline">Inventory Part Matrix</h3>
+                    <p className="text-[10px] text-slate-400 font-medium font-body">Structural visibility across Part-Number (PN) segments.</p>
+                  </div>
                   <div className="flex gap-2">
-                    <Button variant="outline" size="sm" className="font-bold" onClick={handleExportSupplyChain}>
-                      <DownloadIcon className="size-3.5 mr-2" /> Export CSV
+                    <Button variant="outline" size="sm" className="h-8 text-[9px] font-black uppercase tracking-widest" onClick={handleExportSupplyChain}>
+                      <DownloadIcon className="size-3 mr-2" /> Export CSV
                     </Button>
                     
                     <Dialog>
                       <DialogTrigger asChild>
-                        <Button size="sm" className="font-bold bg-primary shadow-md shadow-primary/20">
-                          <MasterIcon className="size-3.5 mr-2" /> Manage Master
+                        <Button size="sm" className="h-8 text-[9px] font-black uppercase tracking-widest bg-primary shadow-md shadow-primary/20">
+                          <MasterIcon className="size-3 mr-2" /> Manage Master
                         </Button>
                       </DialogTrigger>
                       <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
@@ -562,66 +569,71 @@ export default function FactoryIQPortal() {
                           <DialogTitle className="font-headline font-bold text-2xl">Enterprise Material Master</DialogTitle>
                           <DialogDescription>Comprehensive inventory ledger with expanded site-specific data nodes.</DialogDescription>
                         </DialogHeader>
-                        <div className="py-4">
-                          <Table>
-                            <TableHeader>
-                              <TableRow className="bg-slate-50">
-                                <TableHead className="font-black text-[10px] uppercase">Part #</TableHead>
-                                <TableHead className="font-black text-[10px] uppercase">Description</TableHead>
-                                <TableHead className="font-black text-[10px] uppercase">Warehouse</TableHead>
-                                <TableHead className="font-black text-[10px] uppercase">Lead Time</TableHead>
-                                <TableHead className="font-black text-[10px] uppercase">Min Stock</TableHead>
-                                <TableHead className="font-black text-[10px] uppercase">Last Audit</TableHead>
-                              </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                              {SUPPLY_CHAIN.map(item => (
-                                <TableRow key={item.id} className="text-xs">
-                                  <TableCell className="font-mono font-bold text-primary">{item.id}</TableCell>
-                                  <TableCell className="font-bold">{item.name}</TableCell>
-                                  <TableCell className="font-medium text-slate-500">{item.location}</TableCell>
-                                  <TableCell className="font-medium">{item.leadTime}</TableCell>
-                                  <TableCell className="font-mono font-bold">{item.minStock}</TableCell>
-                                  <TableCell className="font-medium text-slate-500">{item.lastAudit}</TableCell>
-                                </TableRow>
-                              ))}
-                            </TableBody>
-                          </Table>
+                        <div className="py-4 space-y-4">
+                          {SUPPLY_CHAIN.map(item => (
+                            <div key={item.id} className="p-4 rounded-xl border border-slate-100 bg-slate-50/50 flex flex-col md:flex-row gap-4 justify-between items-center group hover:border-primary/20 transition-all">
+                              <div className="flex items-center gap-4">
+                                <div className="size-10 rounded-lg bg-white shadow-sm flex items-center justify-center text-primary font-mono font-black text-[10px]">
+                                  {item.id.split('-')[0]}
+                                </div>
+                                <div>
+                                  <h5 className="font-black text-xs text-slate-900 font-body uppercase">{item.id} — {item.name}</h5>
+                                  <div className="flex items-center gap-4 mt-1">
+                                    <span className="flex items-center gap-1 text-[9px] text-slate-400 font-bold uppercase tracking-widest"><MapIcon className="size-2.5" /> {item.location}</span>
+                                    <span className="flex items-center gap-1 text-[9px] text-slate-400 font-bold uppercase tracking-widest"><ClockIcon className="size-2.5" /> {item.leadTime}</span>
+                                  </div>
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-6">
+                                <div className="text-center">
+                                  <span className="text-[8px] font-black text-slate-400 uppercase tracking-[0.2em] block">Stock Level</span>
+                                  <span className="text-sm font-black font-mono text-slate-900">{item.stock.toLocaleString()}</span>
+                                </div>
+                                <div className="text-center">
+                                  <span className="text-[8px] font-black text-slate-400 uppercase tracking-[0.2em] block">Audit Sync</span>
+                                  <span className="text-xs font-bold text-slate-600 uppercase">{item.lastAudit}</span>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
                         </div>
                       </DialogContent>
                     </Dialog>
                   </div>
                 </div>
-                <Table>
-                  <TableHeader>
-                    <TableRow className="bg-slate-50/50">
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Material #</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Name</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Status</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Category</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 text-right pr-6 font-body">On-Hand</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {SUPPLY_CHAIN.slice(0, 10).map(item => (
-                      <TableRow key={item.id} className="hover:bg-slate-50/80 transition-colors">
-                        <TableCell className="font-mono text-[10px] font-black text-primary">{item.id}</TableCell>
-                        <TableCell className="font-bold text-slate-800 text-xs font-body">{item.name}</TableCell>
-                        <TableCell>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {SUPPLY_CHAIN.slice(0, 9).map(item => (
+                    <Card key={item.id} className="border-slate-200/60 shadow-sm hover:border-accent/40 transition-all bg-white overflow-hidden group">
+                      <div className="p-4 space-y-4">
+                        <div className="flex justify-between items-start">
+                          <div className="space-y-0.5">
+                            <span className="font-mono text-[9px] font-black text-primary uppercase">{item.id}</span>
+                            <h4 className="font-bold text-slate-900 text-xs font-body group-hover:text-primary transition-colors">{item.name}</h4>
+                          </div>
+                          <Badge variant="secondary" className="text-[8px] font-black uppercase bg-slate-50 text-slate-500 border-none">{item.category}</Badge>
+                        </div>
+                        
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-end">
+                            <span className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Inventory Health</span>
+                            <span className="text-[10px] font-black text-slate-900 font-mono">{item.stock.toLocaleString()} <span className="text-slate-400">/ {item.minStock * 5}</span></span>
+                          </div>
+                          <Progress value={(item.stock / (item.minStock * 5)) * 100} className="h-1 bg-slate-50" />
+                        </div>
+
+                        <div className="flex items-center justify-between pt-2 border-t border-slate-50">
                           <Badge className={cn(
-                            "text-[8px] font-black px-1.5 py-0.5 border-none",
-                            item.status === 'Active' ? "bg-emerald-100 text-emerald-700" : "bg-destructive/10 text-destructive"
-                          )}>
-                            {item.status}
-                          </Badge>
-                        </TableCell>
-                        <TableCell><Badge variant="secondary" className="text-[8px] font-bold bg-slate-100 text-slate-600 uppercase font-body">{item.category}</Badge></TableCell>
-                        <TableCell className="font-mono text-[10px] font-black text-slate-900 text-right pr-6">{item.stock.toLocaleString()}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </Card>
+                            "text-[7px] font-black uppercase px-1.5",
+                            item.status === 'Active' ? "bg-emerald-100 text-emerald-700 border-none" : "bg-destructive/10 text-destructive border-none"
+                          )}>{item.status}</Badge>
+                          <span className="text-[9px] font-bold text-slate-400 uppercase">{item.location}</span>
+                        </div>
+                      </div>
+                    </Card>
+                  ))}
+                </div>
+              </div>
 
               <div className="xl:col-span-4 space-y-6">
                 <Card className="border-slate-200/60 bg-white shadow-sm">
