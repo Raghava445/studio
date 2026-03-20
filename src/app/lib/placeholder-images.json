@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "factory-floor",
+      "description": "Modern automated factory production line",
+      "imageUrl": "https://picsum.photos/seed/factory1/800/600",
+      "imageHint": "automated factory"
+    },
+    {
+      "id": "control-room",
+      "description": "Industrial control room with monitors",
+      "imageUrl": "https://picsum.photos/seed/control/800/600",
+      "imageHint": "control center"
+    }
+  ]
+}
