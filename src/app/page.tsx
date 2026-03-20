@@ -154,8 +154,10 @@ export default function FactoryIQPortal() {
   if (!isLoggedIn) {
     return (
       <div className="h-screen w-full flex bg-white overflow-hidden font-body relative">
+        {/* Branding Pane */}
         <div className="hidden lg:flex w-[55%] bg-slate-50 items-center justify-center relative overflow-hidden border-r border-slate-100">
           <div className="absolute inset-0">
+            {/* Dynamic Background */}
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-white to-primary/5 opacity-80" />
             <div className="absolute top-[-10%] left-[-10%] size-[500px] rounded-full bg-primary/5 blur-[120px] animate-pulse-subtle" />
             <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: 'radial-gradient(circle, #0f172a 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
@@ -198,6 +200,7 @@ export default function FactoryIQPortal() {
           </div>
         </div>
 
+        {/* Login Pane */}
         <div className="w-full lg:w-[45%] flex items-center justify-center p-8 bg-white relative">
           <div className="w-full max-w-[420px] space-y-8 animate-in fade-in slide-in-from-right duration-700">
             <div className="space-y-2 mb-2 text-center lg:text-left">
@@ -779,6 +782,7 @@ export default function FactoryIQPortal() {
       <TopHeader activeModule={activeModule} onModuleChange={setActiveModule} onLogout={handleLogout} />
       
       <main className="flex-1 p-6 space-y-6 max-w-[1700px] mx-auto w-full">
+        {/* Analytics Top Bar */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6 mb-2">
           <div className="space-y-1">
             <h1 className="text-3xl font-black font-headline tracking-tighter text-slate-900 uppercase animate-in slide-in-from-left duration-500">
