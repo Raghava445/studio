@@ -143,17 +143,12 @@ export default function FactoryIQPortal() {
   if (!isLoggedIn) {
     return (
       <div className="h-screen w-full flex bg-white overflow-hidden font-body relative">
-        {/* Left Pane: Branding - Balanced Decent Proportions */}
+        {/* Left Pane: Branding */}
         <div className="hidden lg:flex w-[50%] bg-slate-50 items-center justify-center relative overflow-hidden border-r border-slate-100">
           <div className="absolute inset-0">
-             {/* Dynamic Subtle Neural Background - Decent Professional Colors */}
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-white to-primary/5 opacity-80" />
             <div className="absolute top-[-10%] left-[-10%] size-[500px] rounded-full bg-primary/5 blur-[120px] animate-pulse-subtle" />
-            
-            {/* Precision Coordinate Grid */}
             <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: 'radial-gradient(circle, #0f172a 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
-            
-            {/* Structural Lines */}
             <div className="absolute top-1/4 left-0 w-full h-px bg-slate-200/50" />
             <div className="absolute left-1/4 top-0 w-px h-full bg-slate-200/50" />
           </div>
@@ -193,7 +188,7 @@ export default function FactoryIQPortal() {
           </div>
         </div>
 
-        {/* Right Pane: Login Form - Balanced Medium Scale */}
+        {/* Right Pane: Login Form */}
         <div className="w-full lg:w-[50%] flex items-center justify-center p-8 bg-white relative">
           <div className="w-full max-w-[400px] space-y-6 animate-in fade-in slide-in-from-right duration-700">
             <div className="space-y-1 mb-6">
@@ -273,7 +268,6 @@ export default function FactoryIQPortal() {
       case "dashboard":
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-            {/* Top Anchor: KPI Row - Precise 6-column grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
               <KPICard title="Global OEE" value={current.oee} unit="%" trend={1.84} icon={ActivityIcon} color="primary" />
               <KPICard title="Portfolio Health" value="84.2" unit="%" trend={0.12} icon={TrendingIcon} color="success" />
@@ -294,15 +288,12 @@ export default function FactoryIQPortal() {
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-right duration-700">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <Card className="lg:col-span-8 border-slate-200/60 shadow-sm overflow-hidden bg-white">
+              <Card className="lg:col-span-12 border-slate-200/60 shadow-sm overflow-hidden bg-white">
                 <div className="flex flex-row items-center justify-between border-b bg-slate-50/50 p-4">
                   <div className="space-y-1">
                     <h3 className="text-xl font-bold text-slate-900 font-headline">Program Portfolio Tracking</h3>
                     <p className="text-xs font-body text-slate-500">End-to-end milestone visibility across R&D, NPI, and Production.</p>
                   </div>
-                  <Button onClick={() => toast({ title: "New Program", description: "Launching NPI Configuration Wizard..." })} size="sm" className="gap-2 bg-primary font-bold">
-                    <PlusIcon className="size-4" /> Initialize Program
-                  </Button>
                 </div>
                 <Table>
                   <TableHeader>
@@ -341,41 +332,6 @@ export default function FactoryIQPortal() {
                   </TableBody>
                 </Table>
               </Card>
-
-              <div className="lg:col-span-4 space-y-6">
-                <Card className="border-slate-200/60 bg-white shadow-sm">
-                  <div className="p-4 border-b bg-slate-50/50">
-                    <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 font-headline">Phase Distribution</h3>
-                  </div>
-                  <div className="p-6">
-                    <div className="h-[220px] w-full">
-                      <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={[
-                          { name: 'R&D', count: PROGRAMS.filter(p => p.phase === 'R&D').length },
-                          { name: 'NPI', count: PROGRAMS.filter(p => p.phase === 'NPI').length },
-                          { name: 'Prod', count: PROGRAMS.filter(p => p.phase === 'Production').length },
-                        ]}>
-                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-                          <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fontSize: 9, fontWeight: 700}} />
-                          <YAxis axisLine={false} tickLine={false} tick={{fontSize: 9, fontWeight: 700}} />
-                          <RechartsTooltip />
-                          <Bar dataKey="count" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-                        </BarChart>
-                      </ResponsiveContainer>
-                    </div>
-                  </div>
-                </Card>
-                <Card className="bg-primary text-white shadow-lg border-none rounded-2xl overflow-hidden group">
-                  <div className="p-6 relative">
-                    <div className="absolute top-0 right-0 p-4 opacity-10">
-                      <TrendingIcon className="size-20" />
-                    </div>
-                    <h3 className="text-[10px] font-black uppercase tracking-widest opacity-80 mb-2 font-body">Portfolio Velocity</h3>
-                    <div className="text-3xl font-black font-headline tracking-tighter">14.2% ↑</div>
-                    <p className="text-[10px] font-bold mt-2 opacity-90 font-body">NPI PROGRESS DELTA (24H)</p>
-                  </div>
-                </Card>
-              </div>
             </div>
           </div>
         );
@@ -423,9 +379,6 @@ export default function FactoryIQPortal() {
                   <h3 className="text-xl font-bold text-slate-900 font-headline">NCR & CAPA Quality Ledger</h3>
                   <p className="text-xs font-body text-slate-500">Real-time exception tracking and remediation workflows.</p>
                 </div>
-                <Button variant="outline" size="sm" className="font-bold" onClick={() => toast({ title: "Issue Logger", description: "Redirecting to Quality Management System..." })}>
-                  <PlusIcon className="size-4 mr-2" /> Log Exception
-                </Button>
               </div>
               <Table>
                 <TableHeader>
@@ -492,22 +445,6 @@ export default function FactoryIQPortal() {
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
-                </div>
-              </Card>
-              <Card className="border-slate-200/60 shadow-sm bg-white">
-                <div className="p-5 pb-2">
-                  <h3 className="text-sm font-bold text-slate-900 font-headline">Compliance Ledger</h3>
-                </div>
-                <div className="p-5 space-y-2.5">
-                  {['ISO 9001:2015', 'AS9100D', 'IATF 16949'].map(cert => (
-                    <div key={cert} className="flex items-center justify-between p-2.5 rounded-lg border border-slate-100 bg-slate-50/50">
-                      <div className="flex items-center gap-2">
-                        <ComplianceIcon className="size-3.5 text-primary" />
-                        <span className="text-[10px] font-black text-slate-800 font-body">{cert}</span>
-                      </div>
-                      <Badge className="bg-emerald-500 text-white text-[7px] font-black uppercase font-body border-none">Active</Badge>
-                    </div>
-                  ))}
                 </div>
               </Card>
             </div>
@@ -621,17 +558,6 @@ export default function FactoryIQPortal() {
                     </div>
                   </div>
                 </Card>
-                <Card className="border-slate-200 bg-amber-50 shadow-sm border-l-4 border-l-amber-500">
-                  <div className="p-4 pb-1">
-                    <h3 className="text-[9px] font-black uppercase text-amber-600 tracking-widest flex items-center gap-2 font-body">
-                      <AlertIcon className="size-3" /> Obsolescence Risk
-                    </h3>
-                  </div>
-                  <div className="p-4">
-                    <div className="text-2xl font-black font-headline tracking-tighter text-amber-700">34 Assets</div>
-                    <p className="text-[9px] text-amber-600 font-bold mt-1 font-body">REQUIRING IMMEDIATE LTB REVIEW</p>
-                  </div>
-                </Card>
               </div>
             </div>
           </div>
@@ -646,9 +572,6 @@ export default function FactoryIQPortal() {
                   <h3 className="text-xl font-bold text-slate-900 font-headline">Active RMA Pipeline</h3>
                   <p className="text-xs font-body text-slate-500">Precision diagnostics and repair queue management.</p>
                 </div>
-                <Button variant="outline" size="sm" className="font-bold" onClick={() => toast({ title: "Service Request", description: "Initializing global RMA wizard..." })}>
-                  <PlusIcon className="size-4 mr-2" /> New Request
-                </Button>
               </div>
               <div className="divide-y">
                 {RMA_REPAIRS.map(rma => (
@@ -702,27 +625,6 @@ export default function FactoryIQPortal() {
                   </div>
                 </div>
               </Card>
-              <Card className="bg-slate-900 text-white shadow-xl rounded-2xl border-none">
-                <div className="p-6">
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 mb-5 font-body">Excellence Score</h3>
-                  <div className="space-y-6">
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-[9px] font-black uppercase tracking-widest font-body">
-                        <span>REPAIR CYCLE</span>
-                        <span className="text-primary">3.8 DAYS</span>
-                      </div>
-                      <Progress value={88} className="h-1 bg-white/10" />
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-[9px] font-black uppercase tracking-widest font-body">
-                        <span>CSAT INDEX</span>
-                        <span className="text-emerald-500">4.94/5.0</span>
-                      </div>
-                      <Progress value={98} className="h-1 bg-white/10" />
-                    </div>
-                  </div>
-                </div>
-              </Card>
             </div>
           </div>
         );
@@ -734,11 +636,9 @@ export default function FactoryIQPortal() {
 
   return (
     <div className="flex flex-col min-h-screen w-full bg-[#f8fafc] font-body">
-      {/* Top Header - Anchored Black Navigation */}
       <TopHeader activeModule={activeModule} onModuleChange={setActiveModule} onLogout={handleLogout} />
       
       <main className="flex-1 p-6 space-y-6 max-w-[1700px] mx-auto w-full">
-        {/* Module Header & Refresh Anchor - Fixed at top of page content */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6 mb-2">
           <div className="space-y-1">
             <h1 className="text-3xl font-black font-headline tracking-tighter text-slate-900 uppercase animate-in slide-in-from-left duration-500">
@@ -766,12 +666,10 @@ export default function FactoryIQPortal() {
           </div>
         </div>
 
-        {/* Dynamic Module Content */}
         <div className="pb-12">
           {renderModule()}
         </div>
 
-        {/* Site Footer */}
         <footer className="pt-8 pb-8 flex flex-col md:flex-row items-center justify-between text-[8px] font-black text-slate-400 uppercase tracking-[0.3em] border-t border-slate-200 mt-auto">
           <div className="flex gap-4">
             <p>© 2024 NEXGILE FACTORYIQ v5.4.2-PRECISION</p>
