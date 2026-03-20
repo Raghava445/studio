@@ -73,7 +73,15 @@ export default function FactoryIQPortal() {
         title: "Authentication Successful",
         description: "Secure terminal access granted. Synchronizing global manufacturing nodes...",
       });
-    }, 15000);
+    }, 1500);
+  };
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    toast({
+      title: "Session Terminated",
+      description: "Secure terminal access revoked. Cleaning neural cache...",
+    });
   };
 
   const current = productionData[productionData.length - 1];
@@ -195,11 +203,11 @@ export default function FactoryIQPortal() {
             {/* PRECISE DATA ON TOP */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
               <KPICard title="Global OEE" value={current.oee} unit="%" trend={1.84} icon={ActivityIcon} color="primary" />
-              <KPICard title="Portfolio Health" value="84.2" unit="%" trend={0.12} icon={TrendingIcon} color="success" />
+              <KPICard title="Portfolio Health" value="84.225" unit="%" trend={0.12} icon={TrendingIcon} color="success" />
               <KPICard title="Quality Index" value={(100 - current.defectRate * 100).toFixed(4)} unit="%" trend={0.05} icon={ShieldIcon} color="info" />
-              <KPICard title="WIP Valuation" value="4.8M" unit="$" trend={2.45} icon={PackageIcon} color="accent" />
+              <KPICard title="WIP Valuation" value="4.82M" unit="$" trend={2.45} icon={PackageIcon} color="accent" />
               <KPICard title="Active NCRs" value="14" unit="active" trend={-8.12} icon={AlertIcon} color="destructive" />
-              <KPICard title="Cycle Variance" value="0.124" unit="s" trend={0.02} icon={ClockIcon} color="warning" />
+              <KPICard title="Cycle Variance" value="0.1242" unit="s" trend={0.02} icon={ClockIcon} color="warning" />
             </div>
             
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
@@ -281,9 +289,9 @@ export default function FactoryIQPortal() {
                   <CardTitle className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Global WIP Performance</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-4xl font-black font-headline tracking-tighter text-slate-900">6,125 Units</div>
+                  <div className="text-4xl font-black font-headline tracking-tighter text-slate-900">8,421 Units</div>
                   <p className="text-[10px] text-emerald-600 font-black mt-1 flex items-center gap-1">
-                    <TrendingIcon className="size-3" /> ▲ 12.4% FROM SHIFT TARGET
+                    <TrendingIcon className="size-3" /> ▲ 14.82% FROM SHIFT TARGET
                   </p>
                 </CardContent>
               </Card>
@@ -292,8 +300,8 @@ export default function FactoryIQPortal() {
                   <CardTitle className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Active Manufacturing Nodes</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-4xl font-black font-headline tracking-tighter text-slate-900">342 Lines</div>
-                  <p className="text-[10px] text-slate-400 font-bold mt-1 uppercase">Across 6 Global Facilities</p>
+                  <div className="text-4xl font-black font-headline tracking-tighter text-slate-900">{LINE_STATUSES.length} Lines</div>
+                  <p className="text-[10px] text-slate-400 font-bold mt-1 uppercase">Across 8 Global Facilities</p>
                 </CardContent>
               </Card>
               <Card className="bg-white border-slate-200/60 shadow-sm border-l-4 border-l-amber-500">
@@ -301,8 +309,8 @@ export default function FactoryIQPortal() {
                   <CardTitle className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Yield Variance Alert</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-4xl font-black font-headline tracking-tighter text-amber-600">0.785%</div>
-                  <p className="text-[10px] text-amber-600 font-black mt-1">▼ 0.04% DEVIATION FROM SHIFT START</p>
+                  <div className="text-4xl font-black font-headline tracking-tighter text-amber-600">0.7852%</div>
+                  <p className="text-[10px] text-amber-600 font-black mt-1">▼ 0.042% DEVIATION FROM SHIFT START</p>
                 </CardContent>
               </Card>
             </div>
@@ -404,10 +412,10 @@ export default function FactoryIQPortal() {
           <div className="space-y-6 animate-in slide-in-from-right-4 duration-500">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               {[
-                { label: 'Total Inventory Assets', val: '$134.2M', trend: '+1.8%', icon: PackageIcon },
-                { label: 'Inbound PO Queue', val: '458', trend: '+22', icon: TruckIcon },
-                { label: 'Risk Inventory (EOL)', val: '28', trend: '-1', icon: AlertIcon },
-                { label: 'Supplier OTD Score', val: '96.8', trend: '+0.2', icon: ShieldIcon }
+                { label: 'Total Inventory Assets', val: '$148.25M', trend: '+2.14%', icon: PackageIcon },
+                { label: 'Inbound PO Queue', val: '512', trend: '+42', icon: TruckIcon },
+                { label: 'Risk Inventory (EOL)', val: '34', trend: '-2', icon: AlertIcon },
+                { label: 'Supplier OTD Score', val: '97.24', trend: '+0.15', icon: ShieldIcon }
               ].map(item => (
                 <Card key={item.label} className="bg-white border-slate-200/60 shadow-sm group hover:border-primary/50 transition-all">
                   <CardContent className="p-4 flex flex-col justify-between h-28">
@@ -521,14 +529,14 @@ export default function FactoryIQPortal() {
                   <div className="space-y-2">
                     <div className="flex justify-between text-[10px] font-black text-slate-500 uppercase tracking-widest">
                       <span>AVERAGE REPAIR TURNAROUND</span>
-                      <span className="text-primary">4.1 DAYS</span>
+                      <span className="text-primary">3.8 DAYS</span>
                     </div>
-                    <Progress value={82} className="h-1.5 bg-slate-200" />
+                    <Progress value={88} className="h-1.5 bg-slate-200" />
                   </div>
                   <div className="space-y-2">
                     <div className="flex justify-between text-[10px] font-black text-slate-500 uppercase tracking-widest">
                       <span>GLOBAL CSAT SCORE</span>
-                      <span className="text-emerald-600">4.92 / 5.0</span>
+                      <span className="text-emerald-600">4.94 / 5.0</span>
                     </div>
                     <Progress value={98} className="h-1.5 bg-slate-200" />
                   </div>
@@ -542,8 +550,8 @@ export default function FactoryIQPortal() {
                   <CardTitle className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Spare Parts Depot</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-black font-headline tracking-tighter text-slate-900">8,642 SKU</div>
-                  <p className="text-[10px] text-slate-400 font-bold mt-1 uppercase">Allocated across 14 Regional Depots</p>
+                  <div className="text-3xl font-black font-headline tracking-tighter text-slate-900">12,450 SKU</div>
+                  <p className="text-[10px] text-slate-400 font-bold mt-1 uppercase">Allocated across 18 Regional Depots</p>
                   <Button variant="link" className="px-0 h-auto mt-4 text-[10px] font-black uppercase text-primary tracking-widest" onClick={() => toast({ title: "Global Parts", description: "Loading regional spare parts database..." })}>
                     Browse Spare Parts Depot →
                   </Button>
@@ -560,7 +568,7 @@ export default function FactoryIQPortal() {
 
   return (
     <div className="flex flex-col min-h-screen w-full bg-[#f8fafc]">
-      <TopHeader activeModule={activeModule} onModuleChange={setActiveModule} />
+      <TopHeader activeModule={activeModule} onModuleChange={setActiveModule} onLogout={handleLogout} />
       
       <main className="flex-1 p-6 space-y-6 max-w-[1700px] mx-auto w-full">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6 mb-2">

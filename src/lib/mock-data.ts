@@ -58,12 +58,12 @@ export const generateProductionData = (points: number = 24): ProductionMetric[] 
     
     data.push({
       timestamp: time.toISOString(),
-      unitsProduced: Math.floor(142.45 + Math.random() * 38.12 - (isAnomaly ? 58.4 : 0)),
-      defectRate: parseFloat((Math.max(0, 0.00842 + Math.random() * 0.0112 + (isAnomaly ? 0.068 : 0))).toFixed(6)),
-      oee: parseFloat((78.125 + Math.random() * 11.45 - (isAnomaly ? 19.22 : 0)).toFixed(4)),
+      unitsProduced: Math.floor(142.4542 + Math.random() * 38.1256 - (isAnomaly ? 58.421 : 0)),
+      defectRate: parseFloat((Math.max(0, 0.008421 + Math.random() * 0.011245 + (isAnomaly ? 0.06842 : 0))).toFixed(6)),
+      oee: parseFloat((78.1254 + Math.random() * 11.4521 - (isAnomaly ? 19.2214 : 0)).toFixed(4)),
       target: 160.00,
-      vibrationLevel: parseFloat((0.142 + Math.random() * 0.048 + (isAnomaly ? 0.421 : 0)).toFixed(4)),
-      temperature: parseFloat((22.42 + Math.random() * 1.45 + (isAnomaly ? 8.12 : 0)).toFixed(3)),
+      vibrationLevel: parseFloat((0.1421 + Math.random() * 0.0482 + (isAnomaly ? 0.4215 : 0)).toFixed(4)),
+      temperature: parseFloat((22.421 + Math.random() * 1.452 + (isAnomaly ? 8.125 : 0)).toFixed(3)),
     });
   }
   return data;
@@ -76,6 +76,9 @@ export const PROGRAMS: Program[] = [
   { id: 'PRJ-24-004', name: 'Aerospace Harness Array', health: 'Green', status: 'NPI Phase', milestone: 'PPAP Approval', site: 'Montreal, CA', owner: 'Mark Thompson', progress: 81, phase: 'NPI' },
   { id: 'PRJ-24-005', name: 'Neural Link Module B', health: 'Green', status: 'R&D', milestone: 'Concept Review', site: 'San Jose, CA', owner: 'David Park', progress: 15, phase: 'R&D' },
   { id: 'PRJ-24-006', name: 'Automated Logistics Drone', health: 'Yellow', status: 'NPI Phase', milestone: 'Flight Test', site: 'Munich, DE', owner: 'Hans Meyer', progress: 65, phase: 'NPI' },
+  { id: 'PRJ-24-007', name: 'Quantum Process Controller', health: 'Green', status: 'Production', milestone: 'Mass Production', site: 'Hsinchu, TW', owner: 'Lin Wei', progress: 100, phase: 'Production' },
+  { id: 'PRJ-24-008', name: 'Satcom Transceiver G5', health: 'Red', status: 'NPI Phase', milestone: 'Qualification', site: 'Toulouse, FR', owner: 'Pierre Blanc', progress: 74, phase: 'NPI' },
+  { id: 'PRJ-24-009', name: 'Edge AI Gateway Core', health: 'Green', status: 'R&D', milestone: 'Alpha Build', site: 'Tel Aviv, IL', owner: 'Noam Levi', progress: 28, phase: 'R&D' },
 ];
 
 export const QUALITY_EVENTS: QualityEvent[] = [
@@ -83,6 +86,9 @@ export const QUALITY_EVENTS: QualityEvent[] = [
   { id: 'CAPA-4412', type: 'CAPA', status: 'In Review', description: 'Thermal sensor calibration variance', severity: 'Medium', date: '2024-03-10' },
   { id: 'NCR-8845', type: 'NCR', status: 'Open', description: 'Surface finish oxidation detected', severity: 'High', date: '2024-03-11' },
   { id: 'AUD-009', type: 'Audit', status: 'Closed', description: 'ISO 13485 Annual Medical Audit', severity: 'Low', date: '2024-02-28' },
+  { id: 'NCR-8856', type: 'NCR', status: 'Open', description: 'Solder joint voiding in CPU socket', severity: 'High', date: '2024-03-14' },
+  { id: 'CAPA-4420', type: 'CAPA', status: 'Open', description: 'ESD protection circuit failure trend', severity: 'High', date: '2024-03-15' },
+  { id: 'AUD-010', type: 'Audit', status: 'In Review', description: 'Environmental Sustainability Audit', severity: 'Medium', date: '2024-03-16' },
 ];
 
 export const SUPPLY_CHAIN: SupplyItem[] = [
@@ -91,14 +97,20 @@ export const SUPPLY_CHAIN: SupplyItem[] = [
   { id: 'CON-991', name: 'Gold Connector Pins', stock: 850, status: 'LTB', location: 'Wh-B2', leadTime: '8 weeks', category: 'Assembly' },
   { id: 'MCH-001', name: 'Aluminium Chassis V4', stock: 3200, status: 'Active', location: 'Wh-D1', leadTime: '6 weeks', category: 'Mechanical' },
   { id: 'RES-104', name: 'Precision Resistor Pack', stock: 54000, status: 'Active', location: 'Wh-A2', leadTime: '4 weeks', category: 'Electronic' },
+  { id: 'PCB-552', name: 'High-Density Interconnect', stock: 1200, status: 'Active', location: 'Wh-E1', leadTime: '5 weeks', category: 'Assembly' },
+  { id: 'BAT-112', name: 'Li-Ion Cell Module', stock: 8900, status: 'Active', location: 'Wh-F2', leadTime: '10 weeks', category: 'Electronic' },
+  { id: 'THM-009', name: 'Advanced Heat Sink', stock: 2100, status: 'Active', location: 'Wh-D3', leadTime: '3 weeks', category: 'Mechanical' },
 ];
 
 export const LINE_STATUSES = [
-  { id: 'LINE-A-01', status: 'Running', health: 96.42, cycleTime: '4.18s', units: 1450, color: 'success' },
-  { id: 'LINE-B-02', status: 'Running', health: 98.15, cycleTime: '3.75s', units: 1680, color: 'success' },
-  { id: 'LINE-C-03', status: 'Maintenance', health: 48.22, cycleTime: '0.00s', units: 412, color: 'warning' },
-  { id: 'LINE-D-04', status: 'Stopped', health: 8.45, cycleTime: '0.00s', units: 120, color: 'destructive' },
-  { id: 'LINE-E-05', status: 'Running', health: 92.88, cycleTime: '5.12s', units: 890, color: 'success' },
+  { id: 'LINE-A-01', status: 'Running', health: 96.425, cycleTime: '4.182s', units: 1450, color: 'success' },
+  { id: 'LINE-B-02', status: 'Running', health: 98.152, cycleTime: '3.751s', units: 1680, color: 'success' },
+  { id: 'LINE-C-03', status: 'Maintenance', health: 48.224, cycleTime: '0.000s', units: 412, color: 'warning' },
+  { id: 'LINE-D-04', status: 'Stopped', health: 8.451, cycleTime: '0.000s', units: 120, color: 'destructive' },
+  { id: 'LINE-E-05', status: 'Running', health: 92.884, cycleTime: '5.122s', units: 890, color: 'success' },
+  { id: 'LINE-F-06', status: 'Running', health: 95.124, cycleTime: '4.882s', units: 1102, color: 'success' },
+  { id: 'LINE-G-07', status: 'Running', health: 99.421, cycleTime: '2.145s', units: 2451, color: 'success' },
+  { id: 'LINE-H-08', status: 'Maintenance', health: 32.115, cycleTime: '0.000s', units: 52, color: 'warning' },
 ];
 
 export const RMA_REPAIRS: RMAItem[] = [
@@ -106,4 +118,7 @@ export const RMA_REPAIRS: RMAItem[] = [
   { id: 'RMA-9902', product: 'IoT Sensor Array', customer: 'Siemens AG', status: 'Repair', date: '2024-03-13', priority: 'Normal' },
   { id: 'RMA-9903', product: 'Medical Pump V2', customer: 'NHS Supply', status: 'Testing', date: '2024-03-12', priority: 'High' },
   { id: 'RMA-9904', product: 'Aero Logic Board', customer: 'Boeing', status: 'Shipped', date: '2024-03-11', priority: 'Normal' },
+  { id: 'RMA-9905', product: 'Solar Inverter Module', customer: 'Enphase', status: 'Triage', date: '2024-03-15', priority: 'Normal' },
+  { id: 'RMA-9906', product: 'Compute Node X1', customer: 'Amazon AWS', status: 'Repair', date: '2024-03-16', priority: 'High' },
+  { id: 'RMA-9907', product: 'Vision Sensor Hub', customer: 'Nvidia', status: 'Testing', date: '2024-03-17', priority: 'Normal' },
 ];
