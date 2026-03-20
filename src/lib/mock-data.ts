@@ -8,13 +8,41 @@ export interface ProductionMetric {
   temperature: number;
 }
 
+export interface Program {
+  id: string;
+  name: string;
+  health: 'Green' | 'Yellow' | 'Red';
+  status: string;
+  milestone: string;
+  site: string;
+  owner: string;
+  progress: number;
+}
+
+export interface QualityEvent {
+  id: string;
+  type: 'NCR' | 'CAPA' | 'Audit';
+  status: 'Open' | 'Closed' | 'In Review';
+  description: string;
+  severity: 'High' | 'Medium' | 'Low';
+  date: string;
+}
+
+export interface SupplyItem {
+  id: string;
+  name: string;
+  stock: number;
+  status: 'Active' | 'EOL' | 'LTB';
+  location: string;
+  leadTime: string;
+}
+
 export const generateProductionData = (points: number = 24): ProductionMetric[] => {
   const data: ProductionMetric[] = [];
   const now = new Date();
   
   for (let i = points - 1; i >= 0; i--) {
     const time = new Date(now.getTime() - i * 3600000);
-    // Add some noise and a few anomalies
     const isAnomaly = i === 5 || i === 12;
     
     data.push({
@@ -29,6 +57,25 @@ export const generateProductionData = (points: number = 24): ProductionMetric[] 
   }
   return data;
 };
+
+export const PROGRAMS: Program[] = [
+  { id: 'PRJ-2024-01', name: 'NextGen EV Control Unit', health: 'Green', status: 'NPI Phase', milestone: 'Design Freeze', site: 'Singapore', owner: 'Sarah Chen', progress: 85 },
+  { id: 'PRJ-2024-02', name: 'Industrial IoT Sensor V2', health: 'Yellow', status: 'R&D', milestone: 'Proto Build', site: 'Austin, TX', owner: 'James Wilson', progress: 45 },
+  { id: 'PRJ-2024-03', name: 'Precision Medical Pump', health: 'Red', status: 'Production', milestone: 'FQC Validation', site: 'Dublin, IE', owner: 'Elena Rossi', progress: 92 },
+  { id: 'PRJ-2024-04', name: 'Aerospace Harness Array', health: 'Green', status: 'NPI Phase', milestone: 'PPAP Approval', site: 'Montreal, CA', owner: 'Mark Thompson', progress: 78 },
+];
+
+export const QUALITY_EVENTS: QualityEvent[] = [
+  { id: 'NCR-8821', type: 'NCR', status: 'Open', description: 'Component mismatch in Batch A2', severity: 'High', date: '2024-03-10' },
+  { id: 'CAPA-4412', type: 'CAPA', status: 'In Review', description: 'Heater calibration variance', severity: 'Medium', date: '2024-03-08' },
+  { id: 'AUD-009', type: 'Audit', status: 'Closed', description: 'ISO 9001 Annual Certification', severity: 'Low', date: '2024-02-28' },
+];
+
+export const SUPPLY_CHAIN: SupplyItem[] = [
+  { id: 'IC-7742', name: 'Microprocessor 5nm', stock: 12500, status: 'Active', location: 'Wh-A1', leadTime: '12 weeks' },
+  { id: 'CAP-221', name: 'Tantalum Capacitor', stock: 4500, status: 'EOL', location: 'Wh-C4', leadTime: '24 weeks' },
+  { id: 'CON-991', name: 'Gold Connector Pins', stock: 850, status: 'LTB', location: 'Wh-B2', leadTime: 'N/A' },
+];
 
 export const LINE_STATUSES = [
   { id: 'Line A-01', status: 'Running', health: 94.25, cycleTime: '4.215s', units: 1240, color: 'success' },

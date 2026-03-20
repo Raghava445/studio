@@ -1,14 +1,14 @@
-
 "use client"
 
 import { useState } from "react";
-import { Sparkles, Loader2, AlertCircle, CheckCircle2, ArrowRight } from "lucide-react";
+import { Sparkles, Loader2, AlertCircle, CheckCircle2, ArrowRight, BrainCircuit } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { detectAnomaly, AnomalyDetectionOutput } from "@/ai/flows/ai-anomaly-detection";
 import { ProductionMetric } from "@/lib/mock-data";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { toast } from "@/hooks/use-toast";
 
 interface AnomalyDetectorProps {
   productionData: ProductionMetric[];
@@ -23,61 +23,70 @@ export function AnomalyDetector({ productionData }: AnomalyDetectorProps) {
     try {
       const output = await detectAnomaly({
         productionData: JSON.stringify(productionData),
-        context: "Analysis of major production line output over the last 24 hours focusing on defect rate spikes."
+        context: "Enterprise FactoryIQ Analysis: Focus on NPI stage bottlenecks and cross-site throughput variance."
       });
       setResult(output);
+      toast({
+        title: "AI Analysis Complete",
+        description: output.anomalyDetected ? "Potential operational risk identified." : "No anomalies detected in the current shift.",
+      });
     } catch (error) {
       console.error("AI Analysis failed:", error);
+      toast({
+        variant: "destructive",
+        title: "Analysis Failed",
+        description: "Encountered a neural network processing error.",
+      });
     } finally {
       setIsAnalyzing(false);
     }
   };
 
   return (
-    <Card className="glass-card border-primary/20 relative overflow-hidden h-full">
-      <div className="absolute top-0 right-0 p-4 opacity-5">
-        <Sparkles className="size-24 text-primary" />
+    <Card className="border-primary/20 relative overflow-hidden h-full shadow-sm bg-primary/5">
+      <div className="absolute top-0 right-0 p-4 opacity-10">
+        <BrainCircuit className="size-24 text-primary" />
       </div>
       
       <CardHeader>
         <div className="flex items-center gap-2 mb-1">
-          <Badge variant="outline" className="border-primary/50 text-primary bg-primary/5 uppercase text-[10px] tracking-widest font-bold">
-            GenAI Tool
+          <Badge className="bg-primary text-white uppercase text-[9px] tracking-widest font-bold border-none">
+            Nexgile AI
           </Badge>
         </div>
         <CardTitle className="text-xl font-bold font-headline flex items-center gap-2">
           <Sparkles className="size-5 text-primary" />
-          Pulse AI Inspector
+          Neural Risk Engine
         </CardTitle>
         <CardDescription>
-          Identify hidden patterns and potential failures using predictive analysis.
+          AI-powered predictive diagnostics across global manufacturing nodes.
         </CardDescription>
       </CardHeader>
 
       <CardContent className="space-y-4">
         {!result && !isAnalyzing && (
-          <div className="py-8 text-center flex flex-col items-center justify-center space-y-4 border-2 border-dashed border-border/50 rounded-xl bg-secondary/10">
+          <div className="py-8 text-center flex flex-col items-center justify-center space-y-4 border-2 border-dashed border-primary/20 rounded-xl bg-white/50">
             <div className="size-12 rounded-full bg-primary/10 flex items-center justify-center">
-              <Sparkles className="size-6 text-primary" />
+              <BrainCircuit className="size-6 text-primary" />
             </div>
-            <div className="max-w-xs">
-              <p className="text-sm font-medium">Ready to scan production data</p>
-              <p className="text-xs text-muted-foreground mt-1">
-                The AI will analyze {productionData.length} data points for deviations in throughput and quality.
+            <div className="max-w-xs px-4">
+              <p className="text-sm font-bold">Predictive Scan Pending</p>
+              <p className="text-[11px] text-muted-foreground mt-1">
+                The AI engine is ready to evaluate {productionData.length} data points against historical NPI baselines.
               </p>
             </div>
-            <Button onClick={handleAnalyze} className="bg-primary hover:bg-primary/90 primary-glow transition-all">
-              Run Anomaly Scan
+            <Button onClick={handleAnalyze} className="bg-primary hover:bg-primary/90 shadow-md font-bold px-8">
+              Initiate Risk Scan
             </Button>
           </div>
         )}
 
         {isAnalyzing && (
-          <div className="py-12 flex flex-col items-center justify-center space-y-4 animate-pulse-subtle">
+          <div className="py-12 flex flex-col items-center justify-center space-y-4">
             <Loader2 className="size-10 text-primary animate-spin" />
             <div className="text-center">
-              <p className="font-medium">Pulse AI is analyzing...</p>
-              <p className="text-xs text-muted-foreground mt-1">Cross-referencing metrics with historical baselines</p>
+              <p className="font-bold text-sm">Processing Neural Weights...</p>
+              <p className="text-[11px] text-muted-foreground mt-1">Evaluating multi-site telemetry variance</p>
             </div>
           </div>
         )}
@@ -91,16 +100,16 @@ export function AnomalyDetector({ productionData }: AnomalyDetectorProps) {
               {result.anomalyDetected ? (
                 <AlertCircle className="size-5 text-destructive shrink-0 mt-0.5" />
               ) : (
-                <CheckCircle2 className="size-5 text-emerald-400 shrink-0 mt-0.5" />
+                <CheckCircle2 className="size-5 text-emerald-500 shrink-0 mt-0.5" />
               )}
               <div>
                 <p className={cn(
-                  "font-semibold text-sm",
-                  result.anomalyDetected ? "text-destructive" : "text-emerald-400"
+                  "font-bold text-sm",
+                  result.anomalyDetected ? "text-destructive" : "text-emerald-600"
                 )}>
-                  {result.anomalyDetected ? "Anomalies Detected" : "Operations Healthy"}
+                  {result.anomalyDetected ? "Risk Detected" : "Operational Stability Confirmed"}
                 </p>
-                <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                <p className="text-xs text-muted-foreground mt-1 leading-relaxed font-medium">
                   {result.description}
                 </p>
               </div>
@@ -109,11 +118,11 @@ export function AnomalyDetector({ productionData }: AnomalyDetectorProps) {
             {result.anomalyDetected && (
               <>
                 <div className="space-y-3">
-                  <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Potential Causes</h4>
+                  <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Probable Root Causes</h4>
                   <ul className="space-y-2">
                     {result.potentialCauses.map((cause, idx) => (
-                      <li key={idx} className="text-xs flex items-center gap-2 text-foreground/80">
-                        <div className="size-1 rounded-full bg-primary shrink-0" />
+                      <li key={idx} className="text-xs flex items-center gap-2 text-foreground font-semibold">
+                        <div className="size-1.5 rounded-full bg-primary shrink-0" />
                         {cause}
                       </li>
                     ))}
@@ -121,11 +130,11 @@ export function AnomalyDetector({ productionData }: AnomalyDetectorProps) {
                 </div>
 
                 <div className="space-y-3">
-                  <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Recommended Actions</h4>
+                  <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Remediation Roadmap</h4>
                   <div className="grid gap-2">
                     {result.suggestedActions.map((action, idx) => (
-                      <div key={idx} className="text-xs bg-secondary/30 p-2.5 rounded-lg flex items-center justify-between border border-border/50 hover:border-primary/50 transition-colors group cursor-default">
-                        <span>{action}</span>
+                      <div key={idx} className="text-xs bg-white p-3 rounded-lg flex items-center justify-between border border-border shadow-sm hover:border-primary/50 transition-all group cursor-pointer" onClick={() => toast({ title: "Action Acknowledged", description: `Task created: ${action}` })}>
+                        <span className="font-medium">{action}</span>
                         <ArrowRight className="size-3 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
                       </div>
                     ))}
@@ -134,7 +143,7 @@ export function AnomalyDetector({ productionData }: AnomalyDetectorProps) {
               </>
             )}
 
-            <Button variant="outline" size="sm" onClick={() => setResult(null)} className="w-full border-border/50 text-xs mt-2">
+            <Button variant="outline" size="sm" onClick={() => setResult(null)} className="w-full border-border text-xs font-bold h-9">
               Dismiss Report
             </Button>
           </div>
