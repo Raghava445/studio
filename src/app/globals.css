@@ -1,10 +1,45 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
+    --background: 0 0% 100%;
+    --foreground: 209 25% 8%;
+    --card: 0 0% 98%;
+    --card-foreground: 209 25% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 209 25% 8%;
+    --primary: 210 71% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 209 21% 95%;
+    --secondary-foreground: 209 25% 8%;
+    --muted: 209 21% 92%;
+    --muted-foreground: 215 20% 45%;
+    --accent: 180 83% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 209 21% 88%;
+    --input: 209 21% 88%;
+    --ring: 210 71% 55%;
+    --chart-1: 210 71% 55%;
+    --chart-2: 180 83% 45%;
+    --chart-3: 160 60% 45%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --radius: 0.75rem;
+    --sidebar-background: 209 25% 98%;
+    --sidebar-foreground: 209 25% 15%;
+    --sidebar-primary: 210 71% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 209 21% 92%;
+    --sidebar-accent-foreground: 210 71% 55%;
+    --sidebar-border: 209 21% 90%;
+    --sidebar-ring: 210 71% 55%;
+  }
+
+  .dark {
     --background: 209 25% 8%;
     --foreground: 210 20% 98%;
     --card: 209 21% 15%;
@@ -24,12 +59,6 @@
     --border: 209 21% 22%;
     --input: 209 21% 22%;
     --ring: 210 71% 55%;
-    --chart-1: 210 71% 55%;
-    --chart-2: 180 83% 70%;
-    --chart-3: 160 60% 45%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --radius: 0.75rem;
     --sidebar-background: 209 25% 10%;
     --sidebar-foreground: 215 20% 85%;
     --sidebar-primary: 210 71% 55%;
@@ -52,13 +81,21 @@
 }
 
 .glass-card {
-  @apply bg-card/50 backdrop-blur-md border border-white/5;
+  @apply bg-card border border-border shadow-sm;
 }
 
 .accent-glow {
-  box-shadow: 0 0 20px -5px hsl(var(--accent) / 0.3);
+  box-shadow: 0 0 15px -5px hsl(var(--accent) / 0.2);
 }
 
 .primary-glow {
-  box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.3);
+  box-shadow: 0 0 15px -5px hsl(var(--primary) / 0.2);
+}
+
+.warning-glow {
+  box-shadow: 0 0 15px -5px hsl(45 93% 47% / 0.2);
+}
+
+.info-glow {
+  box-shadow: 0 0 15px -5px hsl(199 89% 48% / 0.2);
 }

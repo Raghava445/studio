@@ -1,10 +1,11 @@
-
 export interface ProductionMetric {
   timestamp: string;
   unitsProduced: number;
   defectRate: number;
   oee: number;
   target: number;
+  vibrationLevel: number;
+  temperature: number;
 }
 
 export const generateProductionData = (points: number = 24): ProductionMetric[] => {
@@ -19,17 +20,19 @@ export const generateProductionData = (points: number = 24): ProductionMetric[] 
     data.push({
       timestamp: time.toISOString(),
       unitsProduced: Math.floor(140 + Math.random() * 40 - (isAnomaly ? 60 : 0)),
-      defectRate: Math.max(0, 0.01 + Math.random() * 0.02 + (isAnomaly ? 0.08 : 0)),
-      oee: Math.floor(75 + Math.random() * 15 - (isAnomaly ? 20 : 0)),
+      defectRate: parseFloat((Math.max(0, 0.0085 + Math.random() * 0.0125 + (isAnomaly ? 0.075 : 0))).toFixed(5)),
+      oee: parseFloat((75.45 + Math.random() * 12.35 - (isAnomaly ? 18.42 : 0)).toFixed(3)),
       target: 160,
+      vibrationLevel: parseFloat((0.15 + Math.random() * 0.05 + (isAnomaly ? 0.45 : 0)).toFixed(4)),
+      temperature: parseFloat((22.4 + Math.random() * 1.5 + (isAnomaly ? 8.2 : 0)).toFixed(2)),
     });
   }
   return data;
 };
 
 export const LINE_STATUSES = [
-  { id: 'Line A', status: 'Running', health: 94, cycleTime: '4.2s', units: 1240 },
-  { id: 'Line B', status: 'Running', health: 98, cycleTime: '3.8s', units: 1450 },
-  { id: 'Line C', status: 'Maintenance', health: 45, cycleTime: '0.0s', units: 420 },
-  { id: 'Line D', status: 'Stopped', health: 12, cycleTime: '0.0s', units: 890 },
+  { id: 'Line A-01', status: 'Running', health: 94.25, cycleTime: '4.215s', units: 1240, color: 'success' },
+  { id: 'Line B-02', status: 'Running', health: 98.82, cycleTime: '3.842s', units: 1450, color: 'success' },
+  { id: 'Line C-03', status: 'Maintenance', health: 45.12, cycleTime: '0.000s', units: 420, color: 'warning' },
+  { id: 'Line D-04', status: 'Stopped', health: 12.34, cycleTime: '0.000s', units: 890, color: 'destructive' },
 ];
