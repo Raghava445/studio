@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * PRODUCTION PULSE SECURITY RULES
+     * 
+     * Core Philosophy:
+     * This ruleset implements a strict path-based ownership model ("Authorization Independence"). 
+     * Access to user data is determined by matching the Firebase Authentication UID directly 
+     * to the document path.
+     * 
+     * Data Structure:
+     * - /users/{userId}: Private user profiles where {userId} is the Firebase Auth UID.
+     * 
+     * Key Security Decisions:
+     * 1. User Privacy: Users are strictly forbidden from listing or reading profiles 
+     *    other than their own. This prevents user enumeration and data leakage.
+     * 2. Relational Integrity: On creation, the rules enforce that the internal 'id' 
+     *    field of a User document matches the document's path ID.
+     * 3. Immutability: Critical identification fields (like 'id') are made immutable 
+     *    after creation to prevent ownership hijacking or data corruption.
+     * 4. Prototyping Flexibility: While ownership is strictly enforced, the rules 
+     *    do not validate the specific schema of non-critical fields (e.g., names, 
+     *    emails, timestamps) to allow for rapid frontend iteration.
+     * 
+     * Denormalization for Authorization:
+     * This system relies on the UID being present in the path (/users/{userId}). 
+     * By using the path variable directly, we avoid expensive 'get()' calls to 
+     * check authorization context.
+     */
+
+    // --- GLOBAL HELPER FUNCTIONS ---
+
+    /** 
+     * @description Checks if the request is made by an authenticated user.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** 
+     * @description Checks if the authenticated user's UID matches the provided userId.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /** 
+     * @description Ensures the user owns the document and that the document currently exists.
+     * Used for state-changing operations like update and delete.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    // --- COLLECTION RULES ---
+
+    /**
+     * @description Rules for individual User profile documents.
+     * @path /users/{userId}
+     * @allow (get) request.auth.uid == 'user_123' reading /users/user_123
+     * @deny (list) request.auth.uid == 'user_123' attempting to list all /users
+     * @principle Path-based ownership and relational integrity.
+     */
+    match /users/{userId} {
+      
+      // Users can only see their own profile. 
+      // Listing the entire collection is restricted via the ownership check.
+      allow get, list: if isOwner(userId);
+
+      // Users can create their own profile.
+      // We enforce that the 'id' field in the data matches the path 'userId'.
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+
+      // Users can update their own profile.
+      // We enforce that the 'id' field is immutable to maintain relational integrity.
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+
+      // Users can delete their own profile.
+      allow delete: if isExistingOwner(userId);
+    }
+
+    // --- DEFAULT DENY ---
+    // Explicitly deny any access to paths not defined above.
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

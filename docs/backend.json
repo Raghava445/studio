@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user within the Production Pulse application, holding non-sensitive profile information after successful authentication. This entity is designed to integrate with an external authentication system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address, typically used for identification and communication.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the user."
+        },
+        "role": {
+          "type": "string",
+          "description": "The role of the user within the Production Pulse application (e.g., 'Administrator', 'Production Manager', 'Viewer'), determining access and permissions."
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "description": "Timestamp of the user's last successful login.",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the user record was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the user record was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "role"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores individual user profile data, indexed by their unique Firebase Authentication UID. This document is directly owned by the user. Includes the 'role' field for database-backed access control. Designed for Authorization Independence, where access is determined by matching request.auth.uid to the userId path parameter.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier (UID) of the user, derived from Firebase Authentication."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The proposed Firestore structure is designed based on the single provided entity, 'User', while adhering strictly to the core design principles and strategy mandates. Given that only the 'User' entity was provided, the structure primarily focuses on secure and scalable management of user profiles and associated authentication data. \n\n**Authorization Independence:** The core principle of Authorization Independence is achieved for the `User` entity by leveraging path-based ownership. Each user's profile is stored at `/users/{userId}`, where `{userId}` directly corresponds to the authenticated user's `request.auth.uid`. This means that security rules for reading or writing to a user's own profile document can directly compare `request.auth.uid` with the `{userId}` wildcard in the path, eliminating the need for any `get()` operations to check parent documents or other entities for authorization context. This design allows for atomic operations (e.g., creating a user profile immediately upon signup) without complex rule dependencies.\n\n**QAPs (Rules are not Filters):** The structure supports Queryability, Atomicity, and Predictability (QAPs) by segregating user data into individual, distinct documents. For individual `get` or `update` operations on a user's own profile at `/users/{userId}`, security rules can directly and efficiently validate ownership. For `list` operations on the `/users` collection (e.g., for an administrative interface to view all users), rules would enforce strict permissions, likely requiring an 'Administrator' role. This ensures that broad, unfiltered queries are not accidentally allowed, thus preventing rules from acting as data filters and maintaining predictable security outcomes. The `role` field within the User document itself allows for role-based access control, which can be checked directly by the rules for specific `list` operations on other collections (if they existed and were defined), or for access to specific fields within their own document.\n\n**Structural Segregation & Access Modeling:** The `/users/{userId}` path explicitly models 'Private Data' and 'Hierarchical Paths for User-Owned Data', aligning with the mandates. The `User` document is a self-contained unit for a single user's profile. The `role` field within the user document represents a DBAC model, making the user's global role explicit without relying on custom claims.\n\n**Note on Application Features:** It's important to note that the application's core features (Production Dashboard, Data Visualizations, Alerts, Anomaly Detection) imply the existence of 'Production Data' entities. However, since no such entities (e.g., 'ProductionLine', 'SensorData', 'Alert') were provided in the `backend.entities` input, the current Firestore structure is limited to only managing `User` profiles. A complete data structure for 'Production Pulse' would require additional entities and their relationships to model the production data, metrics, and alerts, which would then leverage the same principles of denormalization (e.g., copying `ownerId` or `members` maps) for authorization independence and efficient QAPs."
+  }
+}
