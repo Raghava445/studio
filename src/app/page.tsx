@@ -1,16 +1,13 @@
 "use client"
 
 import { useState, useEffect } from "react";
-import { DashboardSidebar } from "@/components/dashboard/sidebar-nav";
 import { TopHeader } from "@/components/dashboard/top-header";
 import { KPICard } from "@/components/dashboard/kpi-card";
 import { ProductionCharts } from "@/components/dashboard/production-charts";
 import { AnomalyDetector } from "@/components/dashboard/anomaly-detector";
 import { LineStatusGrid } from "@/components/dashboard/line-status-grid";
 import { generateProductionData, PROGRAMS, QUALITY_EVENTS, SUPPLY_CHAIN } from "@/lib/mock-data";
-import { SidebarInset } from "@/components/ui/sidebar";
 import { 
-  Zap, 
   Activity, 
   ShieldCheck, 
   Clock, 
@@ -18,7 +15,6 @@ import {
   TrendingUp,
   Package,
   AlertTriangle,
-  History,
   FileText
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -26,6 +22,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 export default function FactoryIQPortal() {
   const [activeModule, setActiveModule] = useState("dashboard");
@@ -299,47 +296,44 @@ export default function FactoryIQPortal() {
   };
 
   return (
-    <div className="flex min-h-screen w-full bg-white">
-      <DashboardSidebar activeModule={activeModule} onModuleChange={setActiveModule} />
-      <SidebarInset className="bg-white">
-        <TopHeader />
-        
-        <main className="p-6 space-y-8 max-w-[1600px] mx-auto w-full">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <h1 className="text-3xl font-extrabold font-headline tracking-tight text-foreground capitalize">
-                {activeModule.replace("-", " ")} Overview
-              </h1>
-              <p className="text-sm text-muted-foreground">Precision visibility for manufacturing excellence and portfolio coordination.</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="flex flex-col items-end mr-2">
-                <span className="text-[9px] font-black uppercase text-muted-foreground tracking-[0.2em]">Data Sync</span>
-                <div className="flex items-center gap-1.5">
-                  <span className="size-1.5 rounded-full bg-emerald-500" />
-                  <span className="text-[11px] font-bold">CONNECTED</span>
-                </div>
-              </div>
-              <Button 
-                variant="outline" 
-                size="sm" 
-                onClick={handleRefresh}
-                className="bg-white border-border shadow-sm gap-2 h-9 text-xs font-bold"
-              >
-                <RefreshCw className="size-3.5 text-primary" />
-                Sync Telemetry
-              </Button>
-            </div>
+    <div className="flex flex-col min-h-screen w-full bg-white">
+      <TopHeader activeModule={activeModule} onModuleChange={setActiveModule} />
+      
+      <main className="flex-1 p-6 space-y-8 max-w-[1600px] mx-auto w-full">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h1 className="text-3xl font-extrabold font-headline tracking-tight text-foreground capitalize">
+              {activeModule.replace("-", " ")} Overview
+            </h1>
+            <p className="text-sm text-muted-foreground">Precision visibility for manufacturing excellence and portfolio coordination.</p>
           </div>
+          <div className="flex items-center gap-3">
+            <div className="flex flex-col items-end mr-2">
+              <span className="text-[9px] font-black uppercase text-muted-foreground tracking-[0.2em]">Data Sync</span>
+              <div className="flex items-center gap-1.5">
+                <span className="size-1.5 rounded-full bg-emerald-500" />
+                <span className="text-[11px] font-bold">CONNECTED</span>
+              </div>
+            </div>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={handleRefresh}
+              className="bg-white border-border shadow-sm gap-2 h-9 text-xs font-bold"
+            >
+              <RefreshCw className="size-3.5 text-primary" />
+              Sync Telemetry
+            </Button>
+          </div>
+        </div>
 
-          {renderModule()}
+        {renderModule()}
 
-          <footer className="pt-8 pb-4 border-t border-border flex items-center justify-between text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
-            <p>Nexgile FactoryIQ v4.2.0-ENTERPRISE</p>
-            <p>Last Precision Sync: {lastUpdated.toLocaleTimeString()}</p>
-          </footer>
-        </main>
-      </SidebarInset>
+        <footer className="pt-8 pb-4 border-t border-border flex items-center justify-between text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
+          <p>Nexgile FactoryIQ v4.2.0-ENTERPRISE</p>
+          <p>Last Precision Sync: {lastUpdated.toLocaleTimeString()}</p>
+        </footer>
+      </main>
     </div>
   );
 }
