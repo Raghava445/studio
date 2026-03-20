@@ -46,7 +46,8 @@ import {
   User as UserIcon,
   Loader2 as LoaderIcon,
   BarChart3 as StatsIcon,
-  Wrench as RepairIcon
+  Wrench as RepairIcon,
+  Globe as GlobeIcon
 } from "lucide-react";
 
 export default function FactoryIQPortal() {
@@ -106,97 +107,147 @@ export default function FactoryIQPortal() {
 
   if (!isLoggedIn) {
     return (
-      <div className="h-screen w-full flex items-center justify-center bg-slate-950 p-6 relative overflow-hidden font-body">
-        {/* Animated Background Depth */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
-          <div className="absolute top-[-10%] left-[-10%] size-[600px] rounded-full bg-primary/20 blur-[120px] animate-pulse" />
-          <div className="absolute bottom-[-10%] right-[-10%] size-[600px] rounded-full bg-accent/20 blur-[120px] animate-pulse delay-700" />
-        </div>
-
-        <div className="w-full max-w-[440px] space-y-8 relative z-10 animate-in fade-in zoom-in duration-700">
-          <div className="flex flex-col items-center text-center space-y-3">
-            <div className="size-20 bg-primary rounded-2xl flex items-center justify-center shadow-[0_0_40px_rgba(var(--primary),0.3)] mb-4 group hover:scale-105 transition-transform duration-500">
-              <ZapIcon className="size-10 text-white fill-white" />
-            </div>
-            <h1 className="text-4xl font-black tracking-tighter text-white uppercase font-headline">
-              Factory<span className="text-primary">IQ</span>
-            </h1>
-            <p className="text-[10px] font-black uppercase tracking-[0.5em] text-slate-400 font-body">
-              Manufacturing Excellence Portal
-            </p>
+      <div className="h-screen w-full flex bg-slate-950 overflow-hidden font-body">
+        {/* Left Side: Login Form */}
+        <div className="w-full lg:w-1/2 flex items-center justify-center p-8 relative z-10 animate-in fade-in slide-in-from-left duration-700">
+           {/* Background subtle glow for form side */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
+            <div className="absolute top-[-10%] left-[-10%] size-[400px] rounded-full bg-primary/10 blur-[100px]" />
           </div>
 
-          <Card className="border-white/10 shadow-2xl overflow-hidden bg-slate-900/60 backdrop-blur-2xl border">
-            <div className="h-1 w-full bg-gradient-to-r from-primary via-accent to-primary animate-pulse" />
-            <CardHeader className="space-y-1 pb-8 text-center pt-8">
-              <CardTitle className="text-2xl font-bold text-white font-headline">Terminal Access</CardTitle>
-              <CardDescription className="text-xs font-medium text-slate-400 font-body">
-                Enterprise Encrypted Protocol Active.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleLogin} className="space-y-5">
-                <div className="space-y-2">
-                  <Label htmlFor="email" className="text-[9px] font-black uppercase text-slate-500 tracking-widest pl-1 font-body">Global Identity</Label>
-                  <div className="relative">
-                    <UserIcon className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-slate-500" />
-                    <Input 
-                      id="email" 
-                      type="email" 
-                      value={loginData.email}
-                      onChange={(e) => setLoginData({...loginData, email: e.target.value})}
-                      className="pl-12 h-14 bg-slate-950/50 border-white/5 focus:border-primary text-white rounded-xl font-body" 
-                      required 
-                    />
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <div className="flex justify-between items-center px-1">
-                    <Label htmlFor="password" className="text-[9px] font-black uppercase text-slate-500 tracking-widest font-body">Precision Key</Label>
-                    <button type="button" className="text-[9px] font-black text-primary uppercase hover:underline font-body">Reset Key</button>
-                  </div>
-                  <div className="relative">
-                    <LockIcon className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-slate-500" />
-                    <Input 
-                      id="password" 
-                      type="password" 
-                      value={loginData.password}
-                      onChange={(e) => setLoginData({...loginData, password: e.target.value})}
-                      className="pl-12 h-14 bg-slate-950/50 border-white/5 focus:border-primary text-white rounded-xl font-body" 
-                      required 
-                    />
-                  </div>
-                </div>
-                <Button 
-                  type="submit" 
-                  disabled={isLoggingIn}
-                  className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-[11px] shadow-xl rounded-xl group transition-all duration-300 font-body"
-                >
-                  {isLoggingIn ? (
-                    <div className="flex items-center gap-3">
-                      <LoaderIcon className="size-5 animate-spin" />
-                      Authenticating Access...
-                    </div>
-                  ) : (
-                    <div className="flex items-center gap-2">
-                      Initialize Session
-                      <ArrowIcon className="size-4 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  )}
-                </Button>
-              </form>
-            </CardContent>
-            <CardFooter className="bg-slate-950/30 border-t border-white/5 py-5 flex flex-col items-center">
-              <div className="flex items-center gap-2 text-[10px] font-black text-emerald-500 uppercase tracking-widest font-body">
-                <ShieldIcon className="size-3.5" />
-                Secure Protocol Active
+          <div className="w-full max-w-[440px] space-y-8 relative">
+            <div className="lg:hidden flex flex-col items-center text-center space-y-3 mb-8">
+               <div className="size-16 bg-primary rounded-xl flex items-center justify-center shadow-lg">
+                <ZapIcon className="size-8 text-white fill-white" />
               </div>
-            </CardFooter>
-          </Card>
+              <h1 className="text-3xl font-black tracking-tighter text-white uppercase font-headline">
+                Factory<span className="text-primary">IQ</span>
+              </h1>
+            </div>
 
-          <p className="text-center text-[9px] font-black text-slate-600 uppercase tracking-[0.3em] font-body">
-            © 2024 NEXGILE TECHNOLOGIES | SECURE PORTAL v5.4.2
-          </p>
+            <Card className="border-white/10 shadow-2xl overflow-hidden bg-slate-900/40 backdrop-blur-3xl border border-slate-800">
+              <div className="h-1.5 w-full bg-gradient-to-r from-primary via-accent to-primary animate-pulse" />
+              <CardHeader className="space-y-1 pb-8 text-center pt-10">
+                <CardTitle className="text-3xl font-bold text-white font-headline tracking-tight">Terminal Access</CardTitle>
+                <CardDescription className="text-xs font-medium text-slate-400 font-body uppercase tracking-[0.2em]">
+                  Encrypted Manufacturing Node Connection
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleLogin} className="space-y-6">
+                  <div className="space-y-2">
+                    <Label htmlFor="email" className="text-[10px] font-black uppercase text-slate-500 tracking-widest pl-1">Global Identity</Label>
+                    <div className="relative">
+                      <UserIcon className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-slate-500" />
+                      <Input 
+                        id="email" 
+                        type="email" 
+                        value={loginData.email}
+                        onChange={(e) => setLoginData({...loginData, email: e.target.value})}
+                        className="pl-12 h-14 bg-slate-950/40 border-slate-800 focus:border-primary text-white rounded-xl placeholder:text-slate-700 transition-all" 
+                        placeholder="operator@factoryiq.com"
+                        required 
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center px-1">
+                      <Label htmlFor="password" className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Precision Key</Label>
+                      <button type="button" className="text-[9px] font-black text-primary uppercase hover:underline">Request Reset</button>
+                    </div>
+                    <div className="relative">
+                      <LockIcon className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-slate-500" />
+                      <Input 
+                        id="password" 
+                        type="password" 
+                        value={loginData.password}
+                        onChange={(e) => setLoginData({...loginData, password: e.target.value})}
+                        className="pl-12 h-14 bg-slate-950/40 border-slate-800 focus:border-primary text-white rounded-xl transition-all" 
+                        required 
+                      />
+                    </div>
+                  </div>
+                  <Button 
+                    type="submit" 
+                    disabled={isLoggingIn}
+                    className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-[0.2em] text-[12px] shadow-2xl rounded-xl group transition-all duration-300 transform active:scale-[0.98]"
+                  >
+                    {isLoggingIn ? (
+                      <div className="flex items-center gap-3">
+                        <LoaderIcon className="size-5 animate-spin" />
+                        Initializing...
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-3">
+                        Initialize Session
+                        <ArrowIcon className="size-4 group-hover:translate-x-1 transition-transform" />
+                      </div>
+                    )}
+                  </Button>
+                </form>
+              </CardContent>
+              <CardFooter className="bg-slate-950/30 border-t border-white/5 py-6 flex flex-col items-center">
+                <div className="flex items-center gap-2 text-[10px] font-black text-emerald-500 uppercase tracking-widest">
+                  <ShieldIcon className="size-3.5" />
+                  Military-Grade Encryption Active
+                </div>
+              </CardFooter>
+            </Card>
+
+            <p className="text-center text-[9px] font-black text-slate-700 uppercase tracking-[0.4em] pt-4">
+              © 2024 NEXGILE TECHNOLOGIES | SECURE TERMINAL v5.4.2
+            </p>
+          </div>
+        </div>
+
+        {/* Right Side: Branding */}
+        <div className="hidden lg:flex w-1/2 bg-slate-900 items-center justify-center relative overflow-hidden animate-in fade-in slide-in-from-right duration-1000">
+           {/* High-tech background effect */}
+          <div className="absolute inset-0">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-slate-950 to-accent/20 opacity-40" />
+            <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_70%_30%,hsl(var(--primary)/0.15)_0%,transparent_50%)]" />
+            <div className="absolute bottom-0 left-0 w-full h-full bg-[radial-gradient(circle_at_30%_70%,hsl(var(--accent)/0.15)_0%,transparent_50%)]" />
+            
+            {/* Grid pattern overlay */}
+            <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
+          </div>
+
+          <div className="relative z-10 flex flex-col items-center text-center px-12 space-y-12">
+            <div className="space-y-6">
+              <div className="size-32 bg-primary rounded-[2.5rem] flex items-center justify-center shadow-[0_0_60px_rgba(var(--primary),0.4)] mx-auto group hover:scale-105 transition-transform duration-700 cursor-pointer border border-white/10">
+                <ZapIcon className="size-16 text-white fill-white" />
+              </div>
+              <div className="space-y-2">
+                <h1 className="text-7xl font-black tracking-tighter text-white uppercase font-headline leading-none">
+                  Factory<span className="text-primary">IQ</span>
+                </h1>
+                <p className="text-xs font-black uppercase tracking-[0.6em] text-primary/80 font-body">
+                  Manufacturing Excellence Portal
+                </p>
+              </div>
+            </div>
+
+            <div className="max-w-md space-y-6">
+              <div className="h-px w-24 bg-primary/30 mx-auto" />
+              <p className="text-slate-400 text-sm font-medium leading-relaxed font-body">
+                The global standard for advanced manufacturing oversight. Real-time telemetry, AI-powered risk engines, and cross-site strategic coordination.
+              </p>
+              <div className="flex items-center justify-center gap-8 pt-4">
+                <div className="flex flex-col items-center">
+                  <GlobeIcon className="size-5 text-slate-500 mb-2" />
+                  <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest">9 Sites</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <ActivityIcon className="size-5 text-slate-500 mb-2" />
+                  <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Live Sync</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <ShieldIcon className="size-5 text-slate-500 mb-2" />
+                  <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Verified</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -207,6 +258,7 @@ export default function FactoryIQPortal() {
       case "dashboard":
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+            {/* Top Data Grid: KPI Row */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
               <KPICard title="Global OEE" value={current.oee} unit="%" trend={1.84} icon={ActivityIcon} color="primary" />
               <KPICard title="Portfolio Health" value="84.225" unit="%" trend={0.12} icon={TrendingIcon} color="success" />
@@ -639,6 +691,7 @@ export default function FactoryIQPortal() {
       <TopHeader activeModule={activeModule} onModuleChange={setActiveModule} onLogout={handleLogout} />
       
       <main className="flex-1 p-6 space-y-6 max-w-[1700px] mx-auto w-full">
+        {/* Module Header & Refresh Anchor */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6 mb-2">
           <div className="space-y-1">
             <h1 className="text-4xl font-black font-headline tracking-tighter text-slate-900 uppercase animate-in slide-in-from-left duration-500">
@@ -666,10 +719,12 @@ export default function FactoryIQPortal() {
           </div>
         </div>
 
+        {/* Dynamic Module Content */}
         <div className="pb-12">
           {renderModule()}
         </div>
 
+        {/* Site Footer */}
         <footer className="pt-12 pb-8 flex flex-col md:flex-row items-center justify-between text-[9px] font-black text-slate-400 uppercase tracking-[0.3em] border-t border-slate-200 mt-auto">
           <div className="flex gap-4">
             <p>© 2024 NEXGILE FACTORYIQ v5.4.2-PRECISION</p>
