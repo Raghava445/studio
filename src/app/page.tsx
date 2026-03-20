@@ -199,14 +199,14 @@ export default function FactoryIQPortal() {
     switch (activeModule) {
       case "dashboard":
         return (
-          <div className="space-y-6 animate-in fade-in duration-500">
+          <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-1000">
             {/* PRECISE DATA ON TOP */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
               <KPICard title="Global OEE" value={current.oee} unit="%" trend={1.84} icon={ActivityIcon} color="primary" />
               <KPICard title="Portfolio Health" value="84.225" unit="%" trend={0.12} icon={TrendingIcon} color="success" />
               <KPICard title="Quality Index" value={(100 - current.defectRate * 100).toFixed(4)} unit="%" trend={0.05} icon={ShieldIcon} color="info" />
               <KPICard title="WIP Valuation" value="4.82M" unit="$" trend={2.45} icon={PackageIcon} color="accent" />
-              <KPICard title="Active NCRs" value="14" unit="active" trend={-8.12} icon={AlertIcon} color="destructive" />
+              <KPICard title="Active NCRs" value={QUALITY_EVENTS.filter(e => e.status === 'Open').length} unit="active" trend={-8.12} icon={AlertIcon} color="destructive" />
               <KPICard title="Cycle Variance" value="0.1242" unit="s" trend={0.02} icon={ClockIcon} color="warning" />
             </div>
             
@@ -219,7 +219,7 @@ export default function FactoryIQPortal() {
 
       case "programs":
         return (
-          <div className="space-y-6 animate-in slide-in-from-right-4 duration-500">
+          <div className="space-y-6 animate-in fade-in slide-in-from-right-8 duration-700">
             <div className="flex items-center justify-between">
               <div className="space-y-1">
                 <h2 className="text-xl font-bold font-headline tracking-tight text-slate-900">Program Portfolio Tracking</h2>
@@ -282,9 +282,9 @@ export default function FactoryIQPortal() {
 
       case "production":
         return (
-          <div className="space-y-6 animate-in slide-in-from-right-4 duration-500">
+          <div className="space-y-6 animate-in fade-in slide-in-from-right-8 duration-700">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="bg-white border-slate-200/60 shadow-sm">
+              <Card className="bg-white border-slate-200/60 shadow-sm animate-in zoom-in-95 duration-500">
                 <CardHeader className="pb-2">
                   <CardTitle className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Global WIP Performance</CardTitle>
                 </CardHeader>
@@ -295,16 +295,16 @@ export default function FactoryIQPortal() {
                   </p>
                 </CardContent>
               </Card>
-              <Card className="bg-white border-slate-200/60 shadow-sm">
+              <Card className="bg-white border-slate-200/60 shadow-sm animate-in zoom-in-95 duration-700">
                 <CardHeader className="pb-2">
                   <CardTitle className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Active Manufacturing Nodes</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="text-4xl font-black font-headline tracking-tighter text-slate-900">{LINE_STATUSES.length} Lines</div>
-                  <p className="text-[10px] text-slate-400 font-bold mt-1 uppercase">Across 8 Global Facilities</p>
+                  <p className="text-[10px] text-slate-400 font-bold mt-1 uppercase">Across 9 Global Facilities</p>
                 </CardContent>
               </Card>
-              <Card className="bg-white border-slate-200/60 shadow-sm border-l-4 border-l-amber-500">
+              <Card className="bg-white border-slate-200/60 shadow-sm border-l-4 border-l-amber-500 animate-in zoom-in-95 duration-1000">
                 <CardHeader className="pb-2">
                   <CardTitle className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Yield Variance Alert</CardTitle>
                 </CardHeader>
@@ -325,7 +325,7 @@ export default function FactoryIQPortal() {
 
       case "quality":
         return (
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 animate-in slide-in-from-right-4 duration-500">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 animate-in fade-in slide-in-from-right-8 duration-700">
             <Card className="xl:col-span-8 border-slate-200/60 shadow-sm overflow-hidden bg-white">
               <CardHeader className="flex flex-row items-center justify-between border-b bg-slate-50/50 py-4">
                 <div>
@@ -409,7 +409,7 @@ export default function FactoryIQPortal() {
 
       case "supply-chain":
         return (
-          <div className="space-y-6 animate-in slide-in-from-right-4 duration-500">
+          <div className="space-y-6 animate-in fade-in slide-in-from-right-8 duration-700">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               {[
                 { label: 'Total Inventory Assets', val: '$148.25M', trend: '+2.14%', icon: PackageIcon },
@@ -486,7 +486,7 @@ export default function FactoryIQPortal() {
 
       case "after-sales":
         return (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-in slide-in-from-right-4 duration-500">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-in fade-in slide-in-from-right-8 duration-700">
             <Card className="lg:col-span-8 border-slate-200/60 shadow-sm bg-white">
               <CardHeader className="flex flex-row items-center justify-between py-5">
                 <div>
@@ -545,18 +545,6 @@ export default function FactoryIQPortal() {
                   </Button>
                 </CardContent>
               </Card>
-              <Card className="border-slate-200/60 shadow-sm bg-white">
-                <CardHeader>
-                  <CardTitle className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Spare Parts Depot</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-3xl font-black font-headline tracking-tighter text-slate-900">12,450 SKU</div>
-                  <p className="text-[10px] text-slate-400 font-bold mt-1 uppercase">Allocated across 18 Regional Depots</p>
-                  <Button variant="link" className="px-0 h-auto mt-4 text-[10px] font-black uppercase text-primary tracking-widest" onClick={() => toast({ title: "Global Parts", description: "Loading regional spare parts database..." })}>
-                    Browse Spare Parts Depot →
-                  </Button>
-                </CardContent>
-              </Card>
             </div>
           </div>
         );
@@ -573,12 +561,12 @@ export default function FactoryIQPortal() {
       <main className="flex-1 p-6 space-y-6 max-w-[1700px] mx-auto w-full">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6 mb-2">
           <div className="space-y-1">
-            <h1 className="text-4xl font-black font-headline tracking-tighter text-slate-900 uppercase">
+            <h1 className="text-4xl font-black font-headline tracking-tighter text-slate-900 uppercase animate-in slide-in-from-left duration-500">
               {activeModule.replace("-", " ")}
             </h1>
-            <p className="text-sm text-slate-500 font-medium tracking-tight">Nexgile FactoryIQ: Precision visibility for manufacturing excellence and strategic coordination.</p>
+            <p className="text-sm text-slate-500 font-medium tracking-tight animate-in slide-in-from-left duration-700">Nexgile FactoryIQ: Precision visibility for manufacturing excellence and strategic coordination.</p>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 animate-in slide-in-from-right duration-500">
             <div className="flex flex-col items-end hidden sm:flex">
               <span className="text-[9px] font-black uppercase text-slate-400 tracking-[0.3em]">Neural Data Sync</span>
               <div className="flex items-center gap-2">
@@ -602,7 +590,7 @@ export default function FactoryIQPortal() {
           {renderModule()}
         </div>
 
-        <footer className="pt-12 pb-8 flex flex-col md:flex-row items-center justify-between text-[9px] font-black text-slate-400 uppercase tracking-[0.3em] border-t border-slate-200">
+        <footer className="pt-12 pb-8 flex flex-col md:flex-row items-center justify-between text-[9px] font-black text-slate-400 uppercase tracking-[0.3em] border-t border-slate-200 mt-auto">
           <div className="flex gap-4">
             <p>© 2024 NEXGILE FACTORYIQ v5.4.2-PRECISION</p>
             <span className="opacity-30">|</span>

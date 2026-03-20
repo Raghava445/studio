@@ -1,6 +1,6 @@
 "use client"
 
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, XAxis, YAxis, Line, LineChart, ResponsiveContainer } from "recharts";
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, XAxis, YAxis, Line, LineChart, ResponsiveContainer, Tooltip } from "recharts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { ProductionMetric } from "@/lib/mock-data";
@@ -33,7 +33,7 @@ export function ProductionCharts({ data }: ProductionChartsProps) {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <Card className="border-border/50 shadow-sm">
+      <Card className="border-border/50 shadow-sm animate-in fade-in slide-in-from-left-4 duration-700">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <div className="space-y-1">
             <CardTitle className="text-lg font-bold font-headline">Precision Throughput</CardTitle>
@@ -70,6 +70,8 @@ export function ProductionCharts({ data }: ProductionChartsProps) {
                 strokeWidth={3}
                 fillOpacity={1} 
                 fill="url(#fillUnits)" 
+                isAnimationActive={true}
+                animationDuration={1500}
               />
               <Line 
                 type="stepAfter" 
@@ -78,13 +80,14 @@ export function ProductionCharts({ data }: ProductionChartsProps) {
                 strokeWidth={2} 
                 strokeDasharray="4 4"
                 dot={false}
+                isAnimationActive={true}
               />
             </AreaChart>
           </ChartContainer>
         </CardContent>
       </Card>
 
-      <Card className="border-border/50 shadow-sm">
+      <Card className="border-border/50 shadow-sm animate-in fade-in slide-in-from-right-4 duration-700">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <div className="space-y-1">
             <CardTitle className="text-lg font-bold font-headline">Quality Deviation Index</CardTitle>
@@ -115,6 +118,8 @@ export function ProductionCharts({ data }: ProductionChartsProps) {
                 opacity={0.8}
                 radius={[2, 2, 0, 0]}
                 barSize={20}
+                isAnimationActive={true}
+                animationDuration={1000}
               />
             </BarChart>
           </ChartContainer>

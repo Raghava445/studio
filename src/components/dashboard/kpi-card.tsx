@@ -26,7 +26,7 @@ export function KPICard({ title, value, unit, trend, icon: Icon, color = "primar
   };
 
   return (
-    <Card className="glass-card overflow-hidden group hover:border-primary/30 transition-all duration-300">
+    <Card className="glass-card overflow-hidden group hover:border-primary/30 transition-all duration-300 animate-in fade-in zoom-in-95">
       <CardContent className="p-6">
         <div className="flex justify-between items-start mb-4">
           <div className={cn(

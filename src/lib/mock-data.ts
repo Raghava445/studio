@@ -48,13 +48,13 @@ export interface RMAItem {
   priority: 'High' | 'Normal';
 }
 
-export const generateProductionData = (points: number = 24): ProductionMetric[] => {
+export const generateProductionData = (points: number = 36): ProductionMetric[] => {
   const data: ProductionMetric[] = [];
   const now = new Date();
   
   for (let i = points - 1; i >= 0; i--) {
     const time = new Date(now.getTime() - i * 3600000);
-    const isAnomaly = i === 5 || i === 12;
+    const isAnomaly = i === 5 || i === 12 || i === 28;
     
     data.push({
       timestamp: time.toISOString(),
@@ -79,6 +79,8 @@ export const PROGRAMS: Program[] = [
   { id: 'PRJ-24-007', name: 'Quantum Process Controller', health: 'Green', status: 'Production', milestone: 'Mass Production', site: 'Hsinchu, TW', owner: 'Lin Wei', progress: 100, phase: 'Production' },
   { id: 'PRJ-24-008', name: 'Satcom Transceiver G5', health: 'Red', status: 'NPI Phase', milestone: 'Qualification', site: 'Toulouse, FR', owner: 'Pierre Blanc', progress: 74, phase: 'NPI' },
   { id: 'PRJ-24-009', name: 'Edge AI Gateway Core', health: 'Green', status: 'R&D', milestone: 'Alpha Build', site: 'Tel Aviv, IL', owner: 'Noam Levi', progress: 28, phase: 'R&D' },
+  { id: 'PRJ-24-010', name: 'Subsea Fiber Module', health: 'Green', status: 'NPI Phase', milestone: 'Pressure Test', site: 'Bergen, NO', owner: 'Erik Solbakken', progress: 52, phase: 'NPI' },
+  { id: 'PRJ-24-011', name: 'Autonomous Tractor Brain', health: 'Yellow', status: 'Production', milestone: 'Field Trial', site: 'Des Moines, IA', owner: 'Bethany Miller', progress: 91, phase: 'Production' },
 ];
 
 export const QUALITY_EVENTS: QualityEvent[] = [
@@ -89,6 +91,7 @@ export const QUALITY_EVENTS: QualityEvent[] = [
   { id: 'NCR-8856', type: 'NCR', status: 'Open', description: 'Solder joint voiding in CPU socket', severity: 'High', date: '2024-03-14' },
   { id: 'CAPA-4420', type: 'CAPA', status: 'Open', description: 'ESD protection circuit failure trend', severity: 'High', date: '2024-03-15' },
   { id: 'AUD-010', type: 'Audit', status: 'In Review', description: 'Environmental Sustainability Audit', severity: 'Medium', date: '2024-03-16' },
+  { id: 'NCR-8901', type: 'NCR', status: 'Open', description: 'Material certificate missing for batch A2', severity: 'Medium', date: '2024-03-18' },
 ];
 
 export const SUPPLY_CHAIN: SupplyItem[] = [
@@ -100,6 +103,7 @@ export const SUPPLY_CHAIN: SupplyItem[] = [
   { id: 'PCB-552', name: 'High-Density Interconnect', stock: 1200, status: 'Active', location: 'Wh-E1', leadTime: '5 weeks', category: 'Assembly' },
   { id: 'BAT-112', name: 'Li-Ion Cell Module', stock: 8900, status: 'Active', location: 'Wh-F2', leadTime: '10 weeks', category: 'Electronic' },
   { id: 'THM-009', name: 'Advanced Heat Sink', stock: 2100, status: 'Active', location: 'Wh-D3', leadTime: '3 weeks', category: 'Mechanical' },
+  { id: 'SCR-330', name: 'Titanium Fastener Kit', stock: 15400, status: 'Active', location: 'Wh-D4', leadTime: '2 weeks', category: 'Mechanical' },
 ];
 
 export const LINE_STATUSES = [
@@ -111,6 +115,7 @@ export const LINE_STATUSES = [
   { id: 'LINE-F-06', status: 'Running', health: 95.124, cycleTime: '4.882s', units: 1102, color: 'success' },
   { id: 'LINE-G-07', status: 'Running', health: 99.421, cycleTime: '2.145s', units: 2451, color: 'success' },
   { id: 'LINE-H-08', status: 'Maintenance', health: 32.115, cycleTime: '0.000s', units: 52, color: 'warning' },
+  { id: 'LINE-I-09', status: 'Running', health: 97.550, cycleTime: '3.901s', units: 1340, color: 'success' },
 ];
 
 export const RMA_REPAIRS: RMAItem[] = [
@@ -121,4 +126,5 @@ export const RMA_REPAIRS: RMAItem[] = [
   { id: 'RMA-9905', product: 'Solar Inverter Module', customer: 'Enphase', status: 'Triage', date: '2024-03-15', priority: 'Normal' },
   { id: 'RMA-9906', product: 'Compute Node X1', customer: 'Amazon AWS', status: 'Repair', date: '2024-03-16', priority: 'High' },
   { id: 'RMA-9907', product: 'Vision Sensor Hub', customer: 'Nvidia', status: 'Testing', date: '2024-03-17', priority: 'Normal' },
+  { id: 'RMA-9908', product: 'Industrial Robot Arm', customer: 'Fanuc', status: 'Triage', date: '2024-03-19', priority: 'High' },
 ];
