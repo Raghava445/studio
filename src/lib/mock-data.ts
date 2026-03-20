@@ -1,3 +1,4 @@
+
 export interface ProductionMetric {
   timestamp: string;
   unitsProduced: number;

@@ -38,8 +38,6 @@ import {
   Cell,
   LineChart,
   Line,
-  AreaChart,
-  Area
 } from "recharts";
 
 import { 
@@ -58,9 +56,6 @@ import {
   Globe as GlobeIcon,
   Database as MasterIcon,
   Download as DownloadIcon,
-  ChevronRight as ArrowIcon,
-  Search as SearchIcon,
-  FileText as FileIcon,
   History as HistoryIcon,
   MapPin as MapIcon
 } from "lucide-react";
@@ -302,50 +297,53 @@ export default function FactoryIQPortal() {
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-right duration-700">
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-              <Card className="xl:col-span-8 border-slate-200/60 shadow-sm overflow-hidden bg-white">
-                <div className="flex flex-row items-center justify-between border-b bg-slate-50/50 p-4">
-                  <div className="space-y-1">
-                    <h3 className="text-xl font-bold text-slate-900 font-headline">Program Portfolio Tracking</h3>
-                    <p className="text-xs font-body text-slate-500">End-to-end milestone visibility across R&D, NPI, and Production.</p>
+              <div className="xl:col-span-8 space-y-4">
+                <div className="flex items-center justify-between px-1">
+                   <div className="space-y-1">
+                    <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-500 font-headline">Enterprise Program Portfolio</h3>
+                    <p className="text-[10px] text-slate-400 font-medium font-body">Structural visibility across R&D, NPI, and Production milestones.</p>
                   </div>
                 </div>
-                <Table>
-                  <TableHeader>
-                    <TableRow className="bg-slate-50/50">
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">ID</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Name</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Health</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Site</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Progress</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {PROGRAMS.map((p) => (
-                      <TableRow key={p.id} className="hover:bg-slate-50/80 transition-colors border-b">
-                        <TableCell className="font-mono text-[10px] font-black text-primary">{p.id}</TableCell>
-                        <TableCell className="font-bold text-slate-800 font-body text-xs">{p.name}</TableCell>
-                        <TableCell>
-                          <Badge variant="outline" className={cn(
-                            "font-black uppercase text-[8px] px-2 border-none",
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {PROGRAMS.map((p) => (
+                    <Card key={p.id} className="border-slate-200/60 shadow-sm hover:border-primary/40 transition-all bg-white overflow-hidden group">
+                      <div className="p-4 space-y-4">
+                        <div className="flex justify-between items-start">
+                          <div className="space-y-0.5">
+                            <span className="font-mono text-[9px] font-black text-primary uppercase">{p.id}</span>
+                            <h4 className="font-bold text-slate-900 text-xs font-body group-hover:text-primary transition-colors">{p.name}</h4>
+                          </div>
+                          <Badge className={cn(
+                            "text-[8px] font-black uppercase px-2 border-none",
                             p.health === 'Green' ? "bg-emerald-100 text-emerald-700" :
                             p.health === 'Yellow' ? "bg-amber-100 text-amber-700" :
                             "bg-destructive/10 text-destructive"
-                          )}>
-                            {p.health}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="text-xs font-medium text-slate-600 font-body">{p.site}</TableCell>
-                        <TableCell>
-                          <div className="flex items-center gap-3 w-32">
-                            <Progress value={p.progress} className="h-1 bg-slate-100" />
-                            <span className="text-[9px] font-black text-slate-900 font-body">{p.progress}%</span>
+                          )}>{p.health}</Badge>
+                        </div>
+                        
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-end">
+                            <span className="text-[9px] font-black uppercase text-slate-400 tracking-widest">{p.milestone}</span>
+                            <span className="text-[10px] font-black text-slate-900 font-mono">{p.progress}%</span>
                           </div>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </Card>
+                          <Progress value={p.progress} className="h-1 bg-slate-50" />
+                        </div>
+
+                        <div className="flex items-center justify-between pt-2 border-t border-slate-50">
+                          <div className="flex flex-col">
+                             <span className="text-[7px] font-black uppercase text-slate-400">Site Node</span>
+                             <span className="text-[9px] font-bold text-slate-600 uppercase">{p.site}</span>
+                          </div>
+                          <div className="flex flex-col items-end">
+                             <span className="text-[7px] font-black uppercase text-slate-400">Current Phase</span>
+                             <Badge variant="secondary" className="text-[7px] font-black uppercase bg-slate-50 text-slate-500 border-none">{p.phase}</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </Card>
+                  ))}
+                </div>
+              </div>
 
               <div className="xl:col-span-4 space-y-6">
                 <Card className="bg-white border-slate-200/60 shadow-sm">
