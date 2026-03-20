@@ -157,12 +157,29 @@ export default function FactoryIQPortal() {
         {/* Branding Pane */}
         <div className="hidden lg:flex w-[55%] bg-slate-50 items-center justify-center relative overflow-hidden border-r border-slate-100">
           <div className="absolute inset-0">
-            {/* Dynamic Background */}
+            {/* Dynamic Background Diagram */}
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-white to-primary/5 opacity-80" />
-            <div className="absolute top-[-10%] left-[-10%] size-[500px] rounded-full bg-primary/5 blur-[120px] animate-pulse-subtle" />
             <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: 'radial-gradient(circle, #0f172a 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
-            <div className="absolute top-1/4 left-0 w-full h-px bg-slate-200/50" />
-            <div className="absolute left-1/4 top-0 w-px h-full bg-slate-200/50" />
+            
+            {/* Unique Technical SVG Diagram */}
+            <svg className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full opacity-[0.08]" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M100 100 L900 100 L900 900 L100 900 Z" stroke="currentColor" strokeWidth="0.5" />
+              <path d="M500 100 V900 M100 500 H900" stroke="currentColor" strokeWidth="0.5" strokeDasharray="10 10" />
+              <circle cx="500" cy="500" r="300" stroke="currentColor" strokeWidth="1" />
+              <circle cx="500" cy="500" r="150" stroke="currentColor" strokeWidth="1" />
+              <path d="M200 200 L800 800 M800 200 L200 800" stroke="currentColor" strokeWidth="0.5" />
+              <rect x="450" y="50" width="100" height="100" rx="10" stroke="currentColor" fill="none" />
+              <rect x="450" y="850" width="100" height="100" rx="10" stroke="currentColor" fill="none" />
+              <rect x="50" y="450" width="100" height="100" rx="10" stroke="currentColor" fill="none" />
+              <rect x="850" y="450" width="100" height="100" rx="10" stroke="currentColor" fill="none" />
+              {/* Animated pulses along lines */}
+              <circle r="4" fill="hsl(var(--primary))">
+                <animateMotion path="M500 100 V900" dur="8s" repeatCount="indefinite" />
+              </circle>
+              <circle r="4" fill="hsl(var(--primary))">
+                <animateMotion path="M100 500 H900" dur="10s" repeatCount="indefinite" />
+              </circle>
+            </svg>
           </div>
 
           <div className="relative z-10 flex flex-col items-start px-16 space-y-6 animate-in fade-in slide-in-from-left duration-1000">
