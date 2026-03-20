@@ -24,8 +24,6 @@ import {
   CartesianGrid, 
   Tooltip as RechartsTooltip, 
   ResponsiveContainer, 
-  LineChart, 
-  Line,
   PieChart,
   Pie,
   Cell
@@ -42,16 +40,13 @@ import {
   Plus as PlusIcon,
   ArrowRight as ArrowIcon,
   ClipboardCheck as ComplianceIcon,
-  Truck as TruckIcon,
-  History as HistoryIcon,
-  Wrench as RepairIcon,
   Download as DownloadIcon,
   Zap as ZapIcon,
   Lock as LockIcon,
   User as UserIcon,
   Loader2 as LoaderIcon,
   BarChart3 as StatsIcon,
-  PieChart as PieIcon
+  Wrench as RepairIcon
 } from "lucide-react";
 
 export default function FactoryIQPortal() {
@@ -111,7 +106,7 @@ export default function FactoryIQPortal() {
 
   if (!isLoggedIn) {
     return (
-      <div className="h-screen w-full flex items-center justify-center bg-slate-950 p-6 relative overflow-hidden">
+      <div className="h-screen w-full flex items-center justify-center bg-slate-950 p-6 relative overflow-hidden font-body">
         {/* Animated Background Depth */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
           <div className="absolute top-[-10%] left-[-10%] size-[600px] rounded-full bg-primary/20 blur-[120px] animate-pulse" />
@@ -123,10 +118,10 @@ export default function FactoryIQPortal() {
             <div className="size-20 bg-primary rounded-2xl flex items-center justify-center shadow-[0_0_40px_rgba(var(--primary),0.3)] mb-4 group hover:scale-105 transition-transform duration-500">
               <ZapIcon className="size-10 text-white fill-white" />
             </div>
-            <h1 className="text-4xl font-black tracking-tighter text-white uppercase">
+            <h1 className="text-4xl font-black tracking-tighter text-white uppercase font-headline">
               Factory<span className="text-primary">IQ</span>
             </h1>
-            <p className="text-[10px] font-black uppercase tracking-[0.5em] text-slate-400">
+            <p className="text-[10px] font-black uppercase tracking-[0.5em] text-slate-400 font-body">
               Manufacturing Excellence Portal
             </p>
           </div>
@@ -134,15 +129,15 @@ export default function FactoryIQPortal() {
           <Card className="border-white/10 shadow-2xl overflow-hidden bg-slate-900/60 backdrop-blur-2xl border">
             <div className="h-1 w-full bg-gradient-to-r from-primary via-accent to-primary animate-pulse" />
             <CardHeader className="space-y-1 pb-8 text-center pt-8">
-              <CardTitle className="text-2xl font-bold text-white">Terminal Access</CardTitle>
-              <CardDescription className="text-xs font-medium text-slate-400">
+              <CardTitle className="text-2xl font-bold text-white font-headline">Terminal Access</CardTitle>
+              <CardDescription className="text-xs font-medium text-slate-400 font-body">
                 Enterprise Encrypted Protocol Active.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleLogin} className="space-y-5">
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-[9px] font-black uppercase text-slate-500 tracking-widest pl-1">Global Identity</Label>
+                  <Label htmlFor="email" className="text-[9px] font-black uppercase text-slate-500 tracking-widest pl-1 font-body">Global Identity</Label>
                   <div className="relative">
                     <UserIcon className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-slate-500" />
                     <Input 
@@ -150,15 +145,15 @@ export default function FactoryIQPortal() {
                       type="email" 
                       value={loginData.email}
                       onChange={(e) => setLoginData({...loginData, email: e.target.value})}
-                      className="pl-12 h-14 bg-slate-950/50 border-white/5 focus:border-primary text-white rounded-xl" 
+                      className="pl-12 h-14 bg-slate-950/50 border-white/5 focus:border-primary text-white rounded-xl font-body" 
                       required 
                     />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <div className="flex justify-between items-center px-1">
-                    <Label htmlFor="password" className="text-[9px] font-black uppercase text-slate-500 tracking-widest">Precision Key</Label>
-                    <button type="button" className="text-[9px] font-black text-primary uppercase hover:underline">Reset Key</button>
+                    <Label htmlFor="password" className="text-[9px] font-black uppercase text-slate-500 tracking-widest font-body">Precision Key</Label>
+                    <button type="button" className="text-[9px] font-black text-primary uppercase hover:underline font-body">Reset Key</button>
                   </div>
                   <div className="relative">
                     <LockIcon className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-slate-500" />
@@ -167,7 +162,7 @@ export default function FactoryIQPortal() {
                       type="password" 
                       value={loginData.password}
                       onChange={(e) => setLoginData({...loginData, password: e.target.value})}
-                      className="pl-12 h-14 bg-slate-950/50 border-white/5 focus:border-primary text-white rounded-xl" 
+                      className="pl-12 h-14 bg-slate-950/50 border-white/5 focus:border-primary text-white rounded-xl font-body" 
                       required 
                     />
                   </div>
@@ -175,7 +170,7 @@ export default function FactoryIQPortal() {
                 <Button 
                   type="submit" 
                   disabled={isLoggingIn}
-                  className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-[11px] shadow-xl rounded-xl group transition-all duration-300"
+                  className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-[11px] shadow-xl rounded-xl group transition-all duration-300 font-body"
                 >
                   {isLoggingIn ? (
                     <div className="flex items-center gap-3">
@@ -192,14 +187,14 @@ export default function FactoryIQPortal() {
               </form>
             </CardContent>
             <CardFooter className="bg-slate-950/30 border-t border-white/5 py-5 flex flex-col items-center">
-              <div className="flex items-center gap-2 text-[10px] font-black text-emerald-500 uppercase tracking-widest">
+              <div className="flex items-center gap-2 text-[10px] font-black text-emerald-500 uppercase tracking-widest font-body">
                 <ShieldIcon className="size-3.5" />
                 Secure Protocol Active
               </div>
             </CardFooter>
           </Card>
 
-          <p className="text-center text-[9px] font-black text-slate-600 uppercase tracking-[0.3em]">
+          <p className="text-center text-[9px] font-black text-slate-600 uppercase tracking-[0.3em] font-body">
             © 2024 NEXGILE TECHNOLOGIES | SECURE PORTAL v5.4.2
           </p>
         </div>
@@ -235,8 +230,8 @@ export default function FactoryIQPortal() {
               <Card className="lg:col-span-8 border-slate-200/60 shadow-sm overflow-hidden bg-white">
                 <CardHeader className="flex flex-row items-center justify-between border-b bg-slate-50/50 py-4">
                   <div className="space-y-1">
-                    <CardTitle className="text-xl font-bold text-slate-900">Program Portfolio Tracking</CardTitle>
-                    <CardDescription className="text-xs">End-to-end milestone visibility from R&D to Mass Production.</CardDescription>
+                    <CardTitle className="text-xl font-bold text-slate-900 font-headline">Program Portfolio Tracking</CardTitle>
+                    <CardDescription className="text-xs font-body">End-to-end milestone visibility from R&D to Mass Production.</CardDescription>
                   </div>
                   <Button onClick={() => toast({ title: "New Program", description: "Launching NPI Configuration Wizard..." })} className="gap-2 bg-primary font-bold shadow-lg shadow-primary/20">
                     <PlusIcon className="size-4" /> Initialize Program
@@ -245,19 +240,19 @@ export default function FactoryIQPortal() {
                 <Table>
                   <TableHeader>
                     <TableRow className="bg-slate-50/50 hover:bg-slate-50/50 border-b">
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 py-4">ID</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Program Name</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Health</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Site</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Phase</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Progress</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 py-4 font-body">ID</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Program Name</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Health</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Site</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Phase</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Progress</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {PROGRAMS.map((p) => (
                       <TableRow key={p.id} className="hover:bg-slate-50/80 transition-colors border-b">
                         <TableCell className="font-mono text-[10px] font-black text-primary">{p.id}</TableCell>
-                        <TableCell className="font-bold text-slate-800">{p.name}</TableCell>
+                        <TableCell className="font-bold text-slate-800 font-body">{p.name}</TableCell>
                         <TableCell>
                           <Badge variant="outline" className={cn(
                             "font-black uppercase text-[9px] px-2 py-0.5 border-none",
@@ -268,14 +263,14 @@ export default function FactoryIQPortal() {
                             {p.health}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-sm font-medium text-slate-600">{p.site}</TableCell>
+                        <TableCell className="text-sm font-medium text-slate-600 font-body">{p.site}</TableCell>
                         <TableCell>
-                          <Badge variant="secondary" className="text-[9px] font-bold uppercase tracking-tighter bg-slate-200 text-slate-700">{p.phase}</Badge>
+                          <Badge variant="secondary" className="text-[9px] font-bold uppercase tracking-tighter bg-slate-200 text-slate-700 font-body">{p.phase}</Badge>
                         </TableCell>
                         <TableCell>
                           <div className="flex items-center gap-3 w-36">
                             <Progress value={p.progress} className="h-1.5 bg-slate-100" />
-                            <span className="text-[10px] font-black text-slate-900">{p.progress}%</span>
+                            <span className="text-[10px] font-black text-slate-900 font-body">{p.progress}%</span>
                           </div>
                         </TableCell>
                       </TableRow>
@@ -287,7 +282,7 @@ export default function FactoryIQPortal() {
               <div className="lg:col-span-4 space-y-6">
                 <Card className="border-slate-200/60 bg-white shadow-sm overflow-hidden">
                   <CardHeader className="bg-slate-50/50 border-b py-4">
-                    <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-500 flex items-center gap-2">
+                    <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-500 flex items-center gap-2 font-headline">
                       <StatsIcon className="size-4 text-primary" /> Phase Distribution
                     </CardTitle>
                   </CardHeader>
@@ -314,9 +309,9 @@ export default function FactoryIQPortal() {
                     <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-125 transition-transform">
                       <TrendingIcon className="size-24" />
                     </div>
-                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] opacity-80 mb-2">Portfolio Velocity</h3>
+                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] opacity-80 mb-2 font-body">Portfolio Velocity</h3>
                     <div className="text-4xl font-black font-headline tracking-tighter">14.2% ↑</div>
-                    <p className="text-[11px] font-bold mt-2 opacity-90">AVERAGE NPI PROGRESS INCREASE SINCE LAST SYNC</p>
+                    <p className="text-[11px] font-bold mt-2 opacity-90 font-body">AVERAGE NPI PROGRESS INCREASE SINCE LAST SYNC</p>
                   </CardContent>
                 </Card>
               </div>
@@ -336,11 +331,11 @@ export default function FactoryIQPortal() {
               ].map((item, idx) => (
                 <Card key={idx} className="bg-white border-slate-200/60 shadow-sm overflow-hidden">
                   <CardContent className="p-6">
-                    <span className="text-[10px] font-black uppercase text-slate-500 tracking-widest">{item.label}</span>
+                    <span className="text-[10px] font-black uppercase text-slate-500 tracking-widest font-body">{item.label}</span>
                     <div className="text-3xl font-black font-headline tracking-tighter text-slate-900 mt-2">{item.val}</div>
-                    <p className="text-[10px] text-slate-400 font-bold mt-1 uppercase tracking-tighter">{item.sub}</p>
+                    <p className="text-[10px] text-slate-400 font-bold mt-1 uppercase tracking-tighter font-body">{item.sub}</p>
                     <div className={cn(
-                      "mt-4 text-[10px] font-black px-2 py-0.5 rounded-full w-fit uppercase",
+                      "mt-4 text-[10px] font-black px-2 py-0.5 rounded-full w-fit uppercase font-body",
                       item.trend.startsWith('+') ? "bg-emerald-100 text-emerald-700" : "bg-destructive/10 text-destructive"
                     )}>{item.trend} VS SHIFT TARGET</div>
                   </CardContent>
@@ -348,7 +343,7 @@ export default function FactoryIQPortal() {
               ))}
             </div>
             <div className="space-y-4">
-              <h3 className="font-black text-xs uppercase tracking-widest text-slate-900 flex items-center gap-2 px-1">
+              <h3 className="font-black text-xs uppercase tracking-widest text-slate-900 flex items-center gap-2 px-1 font-headline">
                 <ActivityIcon className="size-4 text-primary" /> Live Multi-Site Telemetry Grid
               </h3>
               <LineStatusGrid />
@@ -362,8 +357,8 @@ export default function FactoryIQPortal() {
             <Card className="xl:col-span-8 border-slate-200/60 shadow-sm overflow-hidden bg-white">
               <CardHeader className="flex flex-row items-center justify-between border-b bg-slate-50/50 py-4">
                 <div className="space-y-1">
-                  <CardTitle className="text-xl font-bold text-slate-900">NCR & CAPA Quality Ledger</CardTitle>
-                  <CardDescription className="text-xs">Real-time exception tracking and remediation workflows.</CardDescription>
+                  <CardTitle className="text-xl font-bold text-slate-900 font-headline">NCR & CAPA Quality Ledger</CardTitle>
+                  <CardDescription className="text-xs font-body">Real-time exception tracking and remediation workflows.</CardDescription>
                 </div>
                 <Button variant="outline" size="sm" className="font-bold border-slate-300" onClick={() => toast({ title: "Issue Logger", description: "Redirecting to Quality Management System..." })}>
                   <PlusIcon className="size-4 mr-2" /> Log Exception
@@ -372,11 +367,11 @@ export default function FactoryIQPortal() {
               <Table>
                 <TableHeader>
                   <TableRow className="border-b">
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">Event ID</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">Severity</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">Description</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">Status</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500 text-right pr-6">Trace</TableHead>
+                    <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Event ID</TableHead>
+                    <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Severity</TableHead>
+                    <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Description</TableHead>
+                    <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Status</TableHead>
+                    <TableHead className="font-bold text-[10px] uppercase text-slate-500 text-right pr-6 font-body">Trace</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -389,9 +384,9 @@ export default function FactoryIQPortal() {
                           event.severity === 'High' ? "bg-destructive text-white" : "bg-primary text-white"
                         )}>{event.severity}</Badge>
                       </TableCell>
-                      <TableCell className="max-w-[320px] truncate font-bold text-slate-800 text-xs">{event.description}</TableCell>
+                      <TableCell className="max-w-[320px] truncate font-bold text-slate-800 text-xs font-body">{event.description}</TableCell>
                       <TableCell>
-                        <Badge variant="outline" className="text-[9px] font-bold border-slate-200 text-slate-600">{event.status}</Badge>
+                        <Badge variant="outline" className="text-[9px] font-bold border-slate-200 text-slate-600 font-body">{event.status}</Badge>
                       </TableCell>
                       <TableCell className="text-right pr-6">
                         <Button variant="ghost" size="sm" className="hover:text-primary" onClick={() => toast({ title: "Evidence Trace", description: `Loading technical logs for ${event.id}...` })}>
@@ -407,7 +402,7 @@ export default function FactoryIQPortal() {
             <div className="xl:col-span-4 space-y-6">
               <Card className="border-slate-200/60 bg-white shadow-sm overflow-hidden">
                 <CardHeader className="bg-slate-50/50 border-b py-4">
-                  <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-500">Severity Pareto</CardTitle>
+                  <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-500 font-headline">Severity Pareto</CardTitle>
                 </CardHeader>
                 <CardContent className="pt-8">
                   <div className="h-[240px] w-full">
@@ -438,16 +433,16 @@ export default function FactoryIQPortal() {
               </Card>
               <Card className="border-slate-200/60 shadow-sm bg-white">
                 <CardHeader>
-                  <CardTitle className="text-lg font-bold text-slate-900">Compliance & Certs</CardTitle>
+                  <CardTitle className="text-lg font-bold text-slate-900 font-headline">Compliance & Certs</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {['ISO 9001:2015', 'AS9100D', 'IATF 16949'].map(cert => (
                     <div key={cert} className="flex items-center justify-between p-3 rounded-lg border border-slate-100 bg-slate-50/50">
                       <div className="flex items-center gap-3">
                         <ComplianceIcon className="size-4 text-primary" />
-                        <span className="text-[11px] font-black text-slate-800">{cert}</span>
+                        <span className="text-[11px] font-black text-slate-800 font-body">{cert}</span>
                       </div>
-                      <Badge className="bg-emerald-500 text-white text-[8px] font-black border-none uppercase">Active</Badge>
+                      <Badge className="bg-emerald-500 text-white text-[8px] font-black border-none uppercase font-body">Active</Badge>
                     </div>
                   ))}
                 </CardContent>
@@ -462,7 +457,7 @@ export default function FactoryIQPortal() {
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
               <Card className="xl:col-span-8 border-slate-200/60 shadow-sm overflow-hidden bg-white">
                 <CardHeader className="flex flex-row items-center justify-between border-b py-4">
-                  <CardTitle className="text-xl font-bold text-slate-900">Inventory & Material Master</CardTitle>
+                  <CardTitle className="text-xl font-bold text-slate-900 font-headline">Inventory & Material Master</CardTitle>
                   <div className="flex gap-2">
                     <Button variant="outline" size="sm" className="font-bold" onClick={() => toast({ title: "Export Ledger", description: "Generating encrypted CSV material report..." })}>
                       <DownloadIcon className="size-4 mr-2" /> Export
@@ -475,19 +470,19 @@ export default function FactoryIQPortal() {
                 <Table>
                   <TableHeader>
                     <TableRow className="bg-slate-50/50">
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Material #</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Asset Name</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Category</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Status</TableHead>
-                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">On-Hand</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Material #</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Asset Name</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Category</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">Status</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 font-body">On-Hand</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {SUPPLY_CHAIN.map(item => (
                       <TableRow key={item.id} className="hover:bg-slate-50/80 transition-colors">
                         <TableCell className="font-mono text-[10px] font-black text-primary">{item.id}</TableCell>
-                        <TableCell className="font-bold text-slate-800 text-xs">{item.name}</TableCell>
-                        <TableCell><Badge variant="secondary" className="text-[9px] font-bold bg-slate-200 text-slate-700">{item.category}</Badge></TableCell>
+                        <TableCell className="font-bold text-slate-800 text-xs font-body">{item.name}</TableCell>
+                        <TableCell><Badge variant="secondary" className="text-[9px] font-bold bg-slate-200 text-slate-700 font-body">{item.category}</Badge></TableCell>
                         <TableCell>
                           <Badge className={cn(
                             "text-[9px] font-black px-2 py-0.5 border-none",
@@ -506,7 +501,7 @@ export default function FactoryIQPortal() {
               <div className="xl:col-span-4 space-y-6">
                 <Card className="border-slate-200/60 bg-white shadow-sm overflow-hidden">
                   <CardHeader className="bg-slate-50/50 border-b py-4">
-                    <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-500">Valuation by Category</CardTitle>
+                    <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-500 font-headline">Valuation by Category</CardTitle>
                   </CardHeader>
                   <CardContent className="pt-8">
                     <div className="h-[240px] w-full">
@@ -528,13 +523,13 @@ export default function FactoryIQPortal() {
                 </Card>
                 <Card className="border-slate-200 bg-amber-50 shadow-sm border-l-4 border-l-amber-500">
                   <CardHeader className="pb-2">
-                    <CardTitle className="text-[10px] font-black uppercase text-amber-600 tracking-widest flex items-center gap-2">
+                    <CardTitle className="text-[10px] font-black uppercase text-amber-600 tracking-widest flex items-center gap-2 font-body">
                       <AlertIcon className="size-3.5" /> Obsolescence Risk
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="text-3xl font-black font-headline tracking-tighter text-amber-700">34 Items</div>
-                    <p className="text-[10px] text-amber-600 font-bold mt-1">REQUIRING IMMEDIATE LTB/REDESIGN REVIEW</p>
+                    <p className="text-[10px] text-amber-600 font-bold mt-1 font-body">REQUIRING IMMEDIATE LTB/REDESIGN REVIEW</p>
                   </CardContent>
                 </Card>
               </div>
@@ -548,8 +543,8 @@ export default function FactoryIQPortal() {
             <Card className="lg:col-span-8 border-slate-200/60 shadow-sm bg-white overflow-hidden">
               <CardHeader className="flex flex-row items-center justify-between py-5 border-b bg-slate-50/50">
                 <div>
-                  <CardTitle className="text-xl font-bold text-slate-900">Active RMA Pipeline</CardTitle>
-                  <CardDescription className="text-xs">Precision diagnostics and repair queue management.</CardDescription>
+                  <CardTitle className="text-xl font-bold text-slate-900 font-headline">Active RMA Pipeline</CardTitle>
+                  <CardDescription className="text-xs font-body">Precision diagnostics and repair queue management.</CardDescription>
                 </div>
                 <Button variant="outline" size="sm" className="font-bold border-slate-300" onClick={() => toast({ title: "Service Request", description: "Initializing global RMA wizard..." })}>
                   <PlusIcon className="size-4 mr-2" /> New Request
@@ -565,10 +560,10 @@ export default function FactoryIQPortal() {
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <h5 className="font-black text-xs text-slate-900">{rma.id} - {rma.product}</h5>
+                            <h5 className="font-black text-xs text-slate-900 font-body">{rma.id} - {rma.product}</h5>
                             {rma.priority === 'High' && <Badge className="bg-destructive text-[7px] font-black text-white uppercase tracking-widest px-1.5 border-none">Urgent</Badge>}
                           </div>
-                          <p className="text-[10px] text-slate-500 font-bold mt-0.5">{rma.customer} | STATUS: <span className="text-primary">{rma.status}</span></p>
+                          <p className="text-[10px] text-slate-500 font-bold mt-0.5 font-body">{rma.customer} | STATUS: <span className="text-primary">{rma.status}</span></p>
                         </div>
                       </div>
                       <Button variant="ghost" className="font-black text-[9px] uppercase text-slate-500 hover:text-primary h-8" onClick={() => toast({ title: "Diagnostic Sync", description: `Loading technical dump for ${rma.id}...` })}>
@@ -582,7 +577,7 @@ export default function FactoryIQPortal() {
             <div className="lg:col-span-4 space-y-6">
               <Card className="border-slate-200/60 bg-white shadow-sm overflow-hidden">
                 <CardHeader className="bg-slate-50/50 border-b py-4">
-                  <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-500">SLA Distribution</CardTitle>
+                  <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-500 font-headline">SLA Distribution</CardTitle>
                 </CardHeader>
                 <CardContent className="pt-8">
                   <div className="h-[240px] w-full">
@@ -611,17 +606,17 @@ export default function FactoryIQPortal() {
               </Card>
               <Card className="border-slate-200/60 bg-slate-900 text-white shadow-xl rounded-2xl">
                 <CardContent className="p-6">
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 mb-4">Service Excellence</h3>
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 mb-4 font-body">Service Excellence</h3>
                   <div className="space-y-6">
                     <div className="space-y-2">
-                      <div className="flex justify-between text-[9px] font-black uppercase tracking-widest">
+                      <div className="flex justify-between text-[9px] font-black uppercase tracking-widest font-body">
                         <span>REPAIR TURNAROUND</span>
                         <span className="text-primary">3.8 DAYS</span>
                       </div>
                       <Progress value={88} className="h-1 bg-white/10" />
                     </div>
                     <div className="space-y-2">
-                      <div className="flex justify-between text-[9px] font-black uppercase tracking-widest">
+                      <div className="flex justify-between text-[9px] font-black uppercase tracking-widest font-body">
                         <span>CSAT SCORE</span>
                         <span className="text-emerald-500">4.94/5.0</span>
                       </div>
@@ -635,12 +630,12 @@ export default function FactoryIQPortal() {
         );
 
       default:
-        return <div className="p-12 text-center text-slate-400 font-bold">Module Under Neural Construction</div>;
+        return <div className="p-12 text-center text-slate-400 font-bold font-body">Module Under Neural Construction</div>;
     }
   };
 
   return (
-    <div className="flex flex-col min-h-screen w-full bg-[#f8fafc]">
+    <div className="flex flex-col min-h-screen w-full bg-[#f8fafc] font-body">
       <TopHeader activeModule={activeModule} onModuleChange={setActiveModule} onLogout={handleLogout} />
       
       <main className="flex-1 p-6 space-y-6 max-w-[1700px] mx-auto w-full">
