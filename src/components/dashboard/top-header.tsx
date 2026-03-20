@@ -28,16 +28,16 @@ const navigationItems = [
 
 export function TopHeader({ activeModule, onModuleChange }: TopHeaderProps) {
   return (
-    <header className="h-20 border-b border-border/50 bg-white/95 backdrop-blur-md sticky top-0 z-50 flex items-center px-6 gap-8 shadow-sm">
-      <div className="flex items-center gap-2 shrink-0 border-r border-border/50 pr-8 h-10">
+    <header className="h-16 border-b border-white/10 bg-slate-950 sticky top-0 z-50 flex items-center px-6 gap-8 shadow-2xl transition-all duration-300">
+      <div className="flex items-center gap-3 shrink-0 border-r border-white/10 pr-8 h-10">
         <div className="size-9 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
           <Zap className="size-5 text-white fill-white" />
         </div>
         <div className="flex flex-col -space-y-1">
-          <span className="font-black text-xl tracking-tighter text-foreground">
+          <span className="font-black text-xl tracking-tighter text-white">
             Factory<span className="text-primary">IQ</span>
           </span>
-          <span className="text-[8px] font-black uppercase text-muted-foreground tracking-[0.2em]">Excellence Portal</span>
+          <span className="text-[7px] font-black uppercase text-slate-400 tracking-[0.3em]">Excellence Portal</span>
         </div>
       </div>
 
@@ -47,30 +47,30 @@ export function TopHeader({ activeModule, onModuleChange }: TopHeaderProps) {
             key={item.id}
             onClick={() => onModuleChange(item.id)}
             className={cn(
-              "flex items-center gap-2 px-5 h-full relative transition-all text-xs font-black uppercase tracking-widest whitespace-nowrap group",
+              "flex items-center gap-2 px-4 h-full relative transition-all text-[10px] font-black uppercase tracking-widest whitespace-nowrap group",
               activeModule === item.id 
                 ? "text-primary" 
-                : "text-muted-foreground hover:text-foreground"
+                : "text-slate-400 hover:text-white"
             )}
           >
             <item.icon className={cn(
               "size-4 transition-transform group-hover:scale-110",
-              activeModule === item.id ? "text-primary" : "text-muted-foreground group-hover:text-primary"
+              activeModule === item.id ? "text-primary" : "text-slate-500 group-hover:text-primary"
             )} />
             {item.title}
             {activeModule === item.id && (
-              <span className="absolute bottom-0 left-5 right-5 h-1 bg-primary rounded-t-full shadow-[0_-2px_8px_hsl(var(--primary)/0.4)]" />
+              <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-primary rounded-t-full shadow-[0_-2px_8px_hsl(var(--primary)/0.6)]" />
             )}
           </button>
         ))}
       </nav>
 
       <div className="flex items-center gap-4 ml-auto">
-        <div className="relative max-w-[200px] hidden xl:block">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+        <div className="relative max-w-[180px] hidden xl:block">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-slate-500" />
           <Input 
-            placeholder="Search precision data..." 
-            className="pl-10 bg-slate-100 border-none h-10 focus-visible:ring-primary/50 text-[11px] font-bold rounded-xl"
+            placeholder="Quick search..." 
+            className="pl-10 bg-white/5 border-none h-8 text-white focus-visible:ring-primary/50 text-[10px] font-bold rounded-lg placeholder:text-slate-600"
             onKeyDown={(e) => e.key === 'Enter' && toast({ title: "Global Search", description: "Querying manufacturing artifacts..." })}
           />
         </div>
@@ -78,34 +78,29 @@ export function TopHeader({ activeModule, onModuleChange }: TopHeaderProps) {
         <div className="flex items-center gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="relative h-10 w-10 hover:bg-slate-100 rounded-xl">
-                <Bell className="size-5 text-muted-foreground" />
-                <span className="absolute top-2.5 right-2.5 size-2 bg-destructive rounded-full border-2 border-white" />
+              <Button variant="ghost" size="icon" className="relative h-9 w-9 hover:bg-white/10 rounded-lg group">
+                <Bell className="size-4 text-slate-400 group-hover:text-white" />
+                <span className="absolute top-2.5 right-2.5 size-1.5 bg-destructive rounded-full border border-slate-950" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-80 p-0 rounded-2xl overflow-hidden shadow-2xl border-none">
+            <DropdownMenuContent align="end" className="w-80 p-0 rounded-xl overflow-hidden shadow-2xl border-none bg-slate-900 text-white">
               <div className="p-4 bg-primary text-white">
-                <h3 className="font-black text-xs uppercase tracking-widest">Active System Alerts</h3>
+                <h3 className="font-black text-[10px] uppercase tracking-widest">Precision Alerts</h3>
               </div>
               <div className="p-2 space-y-1">
-                <DropdownMenuItem className="p-4 rounded-xl focus:bg-destructive/5 cursor-pointer" onClick={() => toast({ title: "Critical Alert", description: "Yield variance detected on Line C." })}>
-                  <div className="flex flex-col gap-1">
-                    <div className="flex justify-between">
-                      <span className="text-xs font-black text-destructive uppercase tracking-widest">Quality Escape</span>
-                      <span className="text-[10px] text-muted-foreground">3m ago</span>
-                    </div>
-                    <p className="text-[11px] font-medium text-muted-foreground leading-relaxed">NCR-8821 triggered: Critical component mismatch in assembly node.</p>
+                <DropdownMenuItem className="p-4 rounded-lg focus:bg-white/5 cursor-pointer flex flex-col items-start gap-1" onClick={() => toast({ title: "Critical Alert", description: "Yield variance detected on Line C." })}>
+                  <div className="flex justify-between w-full">
+                    <span className="text-[10px] font-black text-destructive uppercase tracking-widest">Quality Escape</span>
+                    <span className="text-[9px] text-slate-400">2m ago</span>
                   </div>
+                  <p className="text-[11px] font-medium text-slate-300 leading-relaxed">NCR-8821: Critical component mismatch in SMT line.</p>
                 </DropdownMenuItem>
-              </div>
-              <div className="p-2 border-t border-border/50 text-center">
-                <Button variant="link" size="sm" className="text-[10px] font-black uppercase text-primary" onClick={() => toast({ title: "Alerts", description: "Opening notification center..." })}>View All Alerts</Button>
               </div>
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl bg-slate-100 hover:bg-primary/10 group transition-all" onClick={() => toast({ title: "User Profile", description: "Loading system administrative access..." })}>
-            <User className="size-5 text-muted-foreground group-hover:text-primary" />
+          <Button variant="ghost" size="icon" className="h-9 w-9 rounded-lg bg-primary/10 hover:bg-primary/20 group transition-all" onClick={() => toast({ title: "User Profile", description: "Loading system administrative access..." })}>
+            <User className="size-4 text-primary" />
           </Button>
         </div>
       </div>
