@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useEffect } from "react";
@@ -8,7 +9,7 @@ import { AnomalyDetector } from "@/components/dashboard/anomaly-detector";
 import { LineStatusGrid } from "@/components/dashboard/line-status-grid";
 import { generateProductionData, PROGRAMS, QUALITY_EVENTS, SUPPLY_CHAIN, LINE_STATUSES, RMA_REPAIRS } from "@/lib/mock-data";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Progress } from "@/components/ui/progress";
@@ -34,7 +35,11 @@ import {
   ResponsiveContainer, 
   PieChart,
   Pie,
-  Cell
+  Cell,
+  LineChart,
+  Line,
+  AreaChart,
+  Area
 } from "recharts";
 
 import { 
@@ -45,17 +50,15 @@ import {
   TrendingUp as TrendingIcon,
   Package as PackageIcon,
   AlertTriangle as AlertIcon,
-  Plus as PlusIcon,
-  ArrowRight as ArrowIcon,
-  ClipboardCheck as ComplianceIcon,
-  Download as DownloadIcon,
   Zap as ZapIcon,
   Lock as LockIcon,
   User as UserIcon,
   Loader2 as LoaderIcon,
   Wrench as RepairIcon,
   Globe as GlobeIcon,
-  Database as MasterIcon
+  Database as MasterIcon,
+  Download as DownloadIcon,
+  ChevronRight as ArrowIcon
 } from "lucide-react";
 
 export default function FactoryIQPortal() {
@@ -109,8 +112,17 @@ export default function FactoryIQPortal() {
     });
     
     setTimeout(() => {
-      const headers = ["Material #", "Name", "Status", "Category", "On-Hand", "Value ($)"];
-      const rows = SUPPLY_CHAIN.map(item => [item.id, item.name, item.status, item.category, item.stock, item.value]);
+      const headers = ["Material #", "Name", "Status", "Category", "On-Hand", "Value ($)", "Warehouse", "Min Stock"];
+      const rows = SUPPLY_CHAIN.map(item => [
+        item.id, 
+        item.name, 
+        item.status, 
+        item.category, 
+        item.stock, 
+        item.value, 
+        item.location, 
+        item.minStock
+      ]);
       const csvContent = [headers, ...rows].map(e => e.join(",")).join("\n");
       
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -143,10 +155,9 @@ export default function FactoryIQPortal() {
   if (!isLoggedIn) {
     return (
       <div className="h-screen w-full flex bg-white overflow-hidden font-body relative">
-        {/* Left Pane: Branding */}
-        <div className="hidden lg:flex w-[50%] bg-slate-50 items-center justify-center relative overflow-hidden border-r border-slate-100">
+        <div className="hidden lg:flex w-[55%] bg-slate-50 items-center justify-center relative overflow-hidden border-r border-slate-100">
           <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-white to-primary/5 opacity-80" />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-white to-primary/5 opacity-80" />
             <div className="absolute top-[-10%] left-[-10%] size-[500px] rounded-full bg-primary/5 blur-[120px] animate-pulse-subtle" />
             <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: 'radial-gradient(circle, #0f172a 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
             <div className="absolute top-1/4 left-0 w-full h-px bg-slate-200/50" />
@@ -154,15 +165,15 @@ export default function FactoryIQPortal() {
           </div>
 
           <div className="relative z-10 flex flex-col items-start px-16 space-y-6 animate-in fade-in slide-in-from-left duration-1000">
-            <div className="space-y-3">
+            <div className="space-y-4">
               <div className="size-16 bg-primary rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20">
                 <ZapIcon className="size-8 text-white fill-white" />
               </div>
               <div className="space-y-0.5">
-                <h1 className="text-6xl font-black tracking-tighter text-slate-900 uppercase font-headline leading-none">
+                <h1 className="text-7xl font-black tracking-tighter text-slate-900 uppercase font-headline leading-none">
                   Factory<span className="text-primary">IQ</span>
                 </h1>
-                <p className="text-[10px] font-black uppercase tracking-[0.6em] text-primary pl-1">
+                <p className="text-[12px] font-black uppercase tracking-[0.5em] text-primary pl-1">
                   Excellence Portal
                 </p>
               </div>
@@ -174,57 +185,56 @@ export default function FactoryIQPortal() {
                 Integrated oversight for global manufacturing coordination. Real-time precision, AI diagnostics, and strategic visibility.
               </p>
               
-              <div className="flex items-center gap-8 pt-2">
-                <div className="flex flex-col gap-0.5">
-                  <GlobeIcon className="size-4 text-slate-400" />
-                  <span className="text-[8px] font-black uppercase tracking-widest text-slate-500">9 Nodes</span>
+              <div className="flex items-center gap-10 pt-4">
+                <div className="flex flex-col gap-1">
+                  <GlobeIcon className="size-5 text-slate-400" />
+                  <span className="text-[9px] font-black uppercase tracking-widest text-slate-500">9 Nodes</span>
                 </div>
-                <div className="flex flex-col gap-0.5">
-                  <ActivityIcon className="size-4 text-slate-400" />
-                  <span className="text-[8px] font-black uppercase tracking-widest text-slate-500">Live Telemetry</span>
+                <div className="flex flex-col gap-1">
+                  <ActivityIcon className="size-5 text-slate-400" />
+                  <span className="text-[9px] font-black uppercase tracking-widest text-slate-500">Live Telemetry</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Right Pane: Login Form */}
-        <div className="w-full lg:w-[50%] flex items-center justify-center p-8 bg-white relative">
-          <div className="w-full max-w-[400px] space-y-6 animate-in fade-in slide-in-from-right duration-700">
-            <div className="space-y-1 mb-6">
-              <h2 className="text-2xl font-bold text-slate-900 tracking-tight font-headline">Operator Access</h2>
-              <p className="text-[10px] font-black uppercase text-slate-500 tracking-[0.2em]">Authorized Terminal Session</p>
+        <div className="w-full lg:w-[45%] flex items-center justify-center p-8 bg-white relative">
+          <div className="w-full max-w-[420px] space-y-8 animate-in fade-in slide-in-from-right duration-700">
+            <div className="space-y-2 mb-2 text-center lg:text-left">
+              <h2 className="text-3xl font-bold text-slate-900 tracking-tight font-headline">Operator Access</h2>
+              <p className="text-[11px] font-black uppercase text-slate-500 tracking-[0.2em]">Authorized Terminal Session</p>
             </div>
 
-            <Card className="border-slate-100 bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-100">
-              <div className="h-1 w-full bg-primary" />
-              <CardContent className="p-8 space-y-6">
-                <form onSubmit={handleLogin} className="space-y-5">
-                  <div className="space-y-2">
+            <Card className="border-slate-100 bg-white rounded-[2.5rem] overflow-hidden shadow-2xl shadow-slate-200/50">
+              <div className="h-1.5 w-full bg-primary" />
+              <CardContent className="p-10 space-y-8">
+                <form onSubmit={handleLogin} className="space-y-6">
+                  <div className="space-y-3">
                     <Label htmlFor="email" className="text-[10px] font-black uppercase text-slate-400 tracking-widest pl-1">Identity Node</Label>
-                    <div className="relative">
-                      <UserIcon className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
+                    <div className="relative group">
+                      <UserIcon className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-slate-400 group-focus-within:text-primary transition-colors" />
                       <Input 
                         id="email" 
                         type="email" 
                         value={loginData.email}
                         onChange={(e) => setLoginData({...loginData, email: e.target.value})}
-                        className="pl-12 h-12 bg-slate-50 border-slate-100 focus:border-primary text-slate-900 rounded-xl placeholder:text-slate-300 transition-all text-sm font-medium" 
+                        className="pl-12 h-14 bg-slate-50 border-slate-100 focus:border-primary text-slate-900 rounded-2xl placeholder:text-slate-300 transition-all text-sm font-medium" 
                         placeholder="operator@nexgile.io"
                         required 
                       />
                     </div>
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     <Label htmlFor="password" className="text-[10px] font-black uppercase text-slate-400 tracking-widest pl-1">Access Key</Label>
-                    <div className="relative">
-                      <LockIcon className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
+                    <div className="relative group">
+                      <LockIcon className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-slate-400 group-focus-within:text-primary transition-colors" />
                       <Input 
                         id="password" 
                         type="password" 
                         value={loginData.password}
                         onChange={(e) => setLoginData({...loginData, password: e.target.value})}
-                        className="pl-12 h-12 bg-slate-50 border-slate-100 focus:border-primary text-slate-900 rounded-xl transition-all text-sm font-medium" 
+                        className="pl-12 h-14 bg-slate-50 border-slate-100 focus:border-primary text-slate-900 rounded-2xl transition-all text-sm font-medium" 
                         required 
                       />
                     </div>
@@ -232,11 +242,11 @@ export default function FactoryIQPortal() {
                   <Button 
                     type="submit" 
                     disabled={isLoggingIn}
-                    className="w-full h-12 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-[0.2em] text-xs shadow-lg shadow-primary/20 rounded-xl transition-all transform active:scale-[0.98]"
+                    className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-[0.2em] text-xs shadow-xl shadow-primary/30 rounded-2xl transition-all transform active:scale-[0.98]"
                   >
                     {isLoggingIn ? (
                       <div className="flex items-center gap-2">
-                        <LoaderIcon className="size-4 animate-spin" />
+                        <LoaderIcon className="size-5 animate-spin" />
                         Syncing...
                       </div>
                     ) : (
@@ -245,17 +255,17 @@ export default function FactoryIQPortal() {
                   </Button>
                 </form>
               </CardContent>
-              <CardFooter className="bg-slate-50/50 border-t border-slate-100 py-6 flex justify-center">
-                <div className="flex items-center gap-2 text-[9px] font-black text-emerald-600 uppercase tracking-widest">
-                  <ShieldIcon className="size-3" />
-                  Terminal Secure
+              <CardFooter className="bg-slate-50/80 border-t border-slate-100 py-6 flex justify-center">
+                <div className="flex items-center gap-2 text-[10px] font-black text-emerald-600 uppercase tracking-widest">
+                  <ShieldIcon className="size-4" />
+                  Secure Encryption Active
                 </div>
               </CardFooter>
             </Card>
 
-            <div className="flex items-center justify-between text-[9px] font-black text-slate-400 uppercase tracking-widest pt-2">
+            <div className="flex items-center justify-between text-[10px] font-black text-slate-400 uppercase tracking-widest pt-4 border-t border-slate-100">
               <span>© 2024 NEXGILE</span>
-              <span>v5.4.2-STABLE</span>
+              <span>v5.4.2-PRECISION</span>
             </div>
           </div>
         </div>
@@ -287,8 +297,8 @@ export default function FactoryIQPortal() {
       case "programs":
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-right duration-700">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <Card className="lg:col-span-12 border-slate-200/60 shadow-sm overflow-hidden bg-white">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+              <Card className="xl:col-span-8 border-slate-200/60 shadow-sm overflow-hidden bg-white">
                 <div className="flex flex-row items-center justify-between border-b bg-slate-50/50 p-4">
                   <div className="space-y-1">
                     <h3 className="text-xl font-bold text-slate-900 font-headline">Program Portfolio Tracking</h3>
@@ -332,6 +342,31 @@ export default function FactoryIQPortal() {
                   </TableBody>
                 </Table>
               </Card>
+
+              <div className="xl:col-span-4 space-y-6">
+                <Card className="bg-white border-slate-200/60 shadow-sm">
+                  <CardHeader className="p-4 border-b bg-slate-50/50">
+                    <CardTitle className="text-xs font-black uppercase tracking-widest text-slate-500 font-headline">Phase Distribution</CardTitle>
+                  </CardHeader>
+                  <CardContent className="p-6">
+                    <div className="h-[200px] w-full">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={[
+                          { name: 'R&D', count: PROGRAMS.filter(p => p.phase === 'R&D').length },
+                          { name: 'NPI', count: PROGRAMS.filter(p => p.phase === 'NPI').length },
+                          { name: 'Prod', count: PROGRAMS.filter(p => p.phase === 'Production').length },
+                        ]}>
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                          <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fontSize: 10, fontWeight: 700}} />
+                          <YAxis axisLine={false} tickLine={false} tick={{fontSize: 10, fontWeight: 700}} />
+                          <RechartsTooltip />
+                          <Bar dataKey="count" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </div>
         );
@@ -361,6 +396,49 @@ export default function FactoryIQPortal() {
                 </Card>
               ))}
             </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="bg-white border-slate-200/60 shadow-sm overflow-hidden">
+                <CardHeader className="p-4 border-b bg-slate-50/50 flex flex-row items-center justify-between">
+                  <CardTitle className="text-xs font-black uppercase tracking-widest text-slate-500 font-headline">Site Yield Variance</CardTitle>
+                  <Badge variant="outline" className="text-[8px] border-emerald-500/20 text-emerald-600 bg-emerald-50">Active Sampling</Badge>
+                </CardHeader>
+                <CardContent className="p-6">
+                  <div className="h-[250px] w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={LINE_STATUSES.map(l => ({ name: l.id.split('-').pop(), yield: l.health }))}>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                        <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fontSize: 9, fontWeight: 700}} />
+                        <YAxis domain={[80, 100]} axisLine={false} tickLine={false} tick={{fontSize: 9, fontWeight: 700}} />
+                        <RechartsTooltip />
+                        <Bar dataKey="yield" fill="hsl(var(--primary))" radius={[2, 2, 0, 0]} />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border-slate-200/60 shadow-sm overflow-hidden">
+                <CardHeader className="p-4 border-b bg-slate-50/50 flex flex-row items-center justify-between">
+                  <CardTitle className="text-xs font-black uppercase tracking-widest text-slate-500 font-headline">Real-time OEE Aggregate</CardTitle>
+                  <Badge variant="outline" className="text-[8px] border-primary/20 text-primary bg-primary/5">Node Sync: ON</Badge>
+                </CardHeader>
+                <CardContent className="p-6">
+                  <div className="h-[250px] w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={productionData.slice(-12).map(d => ({ time: new Date(d.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), oee: d.oee }))}>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                        <XAxis dataKey="time" axisLine={false} tickLine={false} tick={{fontSize: 9, fontWeight: 700}} />
+                        <YAxis axisLine={false} tickLine={false} tick={{fontSize: 9, fontWeight: 700}} />
+                        <RechartsTooltip />
+                        <Line type="monotone" dataKey="oee" stroke="hsl(var(--primary))" strokeWidth={3} dot={{ r: 4, fill: 'hsl(var(--primary))' }} activeDot={{ r: 6 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
             <div className="space-y-4">
               <h3 className="font-black text-[10px] uppercase tracking-widest text-slate-900 flex items-center gap-2 px-1 font-headline">
                 <ActivityIcon className="size-3.5 text-primary" /> Multi-Site Live Telemetry Grid
@@ -447,6 +525,16 @@ export default function FactoryIQPortal() {
                   </div>
                 </div>
               </Card>
+
+              <Card className="border-slate-200/60 bg-white shadow-sm overflow-hidden">
+                <div className="p-4 border-b bg-slate-50/50">
+                  <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 font-headline">Audit Success Rate</h3>
+                </div>
+                <div className="p-6 flex flex-col items-center justify-center">
+                  <div className="text-4xl font-black text-emerald-600 font-headline">94.8%</div>
+                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">YTD Aggregate Compliance</p>
+                </div>
+              </Card>
             </div>
           </div>
         );
@@ -515,7 +603,7 @@ export default function FactoryIQPortal() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {SUPPLY_CHAIN.slice(0, 8).map(item => (
+                    {SUPPLY_CHAIN.slice(0, 10).map(item => (
                       <TableRow key={item.id} className="hover:bg-slate-50/80 transition-colors">
                         <TableCell className="font-mono text-[10px] font-black text-primary">{item.id}</TableCell>
                         <TableCell className="font-bold text-slate-800 text-xs font-body">{item.name}</TableCell>
@@ -554,6 +642,38 @@ export default function FactoryIQPortal() {
                           <RechartsTooltip />
                           <Bar dataKey="val" fill="hsl(var(--accent))" radius={[4, 4, 0, 0]} />
                         </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+                </Card>
+
+                <Card className="border-slate-200/60 bg-white shadow-sm overflow-hidden">
+                  <div className="p-4 border-b bg-slate-50/50">
+                    <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 font-headline">Category Distribution</h3>
+                  </div>
+                  <div className="p-6">
+                    <div className="h-[200px] w-full">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie
+                            data={[
+                              { name: 'Electronic', value: SUPPLY_CHAIN.filter(s => s.category === 'Electronic').length },
+                              { name: 'Mechanical', value: SUPPLY_CHAIN.filter(s => s.category === 'Mechanical').length },
+                              { name: 'Assembly', value: SUPPLY_CHAIN.filter(s => s.category === 'Assembly').length },
+                            ]}
+                            cx="50%"
+                            cy="50%"
+                            innerRadius={40}
+                            outerRadius={60}
+                            paddingAngle={5}
+                            dataKey="value"
+                          >
+                            <Cell fill="hsl(var(--primary))" />
+                            <Cell fill="hsl(var(--accent))" />
+                            <Cell fill="hsl(var(--chart-3))" />
+                          </Pie>
+                          <RechartsTooltip />
+                        </PieChart>
                       </ResponsiveContainer>
                     </div>
                   </div>
@@ -623,6 +743,16 @@ export default function FactoryIQPortal() {
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
+                </div>
+              </Card>
+
+              <Card className="border-slate-200/60 bg-white shadow-sm overflow-hidden">
+                <div className="p-4 border-b bg-slate-50/50">
+                  <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 font-headline">Repair Velocity</h3>
+                </div>
+                <div className="p-6">
+                  <div className="text-3xl font-black text-primary font-headline">4.2 Days</div>
+                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Mean Time To Repair (MTTR)</p>
                 </div>
               </Card>
             </div>
