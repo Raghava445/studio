@@ -7,27 +7,13 @@ import { ProductionCharts } from "@/components/dashboard/production-charts";
 import { AnomalyDetector } from "@/components/dashboard/anomaly-detector";
 import { LineStatusGrid } from "@/components/dashboard/line-status-grid";
 import { generateProductionData, PROGRAMS, QUALITY_EVENTS, SUPPLY_CHAIN, LINE_STATUSES, RMA_REPAIRS } from "@/lib/mock-data";
-import { 
-  Activity, 
-  ShieldCheck, 
-  Clock, 
-  RefreshCw,
-  TrendingUp,
-  Package,
-  AlertTriangle,
-  Plus,
-  ArrowRight,
-  ClipboardCheck,
-  Truck,
-  History,
-  Wrench,
-  Download
-} from "lucide-material";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Progress } from "@/components/ui/progress";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
@@ -46,21 +32,49 @@ import {
   Truck as TruckIcon,
   History as HistoryIcon,
   Wrench as RepairIcon,
-  Download as DownloadIcon
+  Download as DownloadIcon,
+  Zap as ZapIcon,
+  Lock as LockIcon,
+  User as UserIcon,
+  Loader2 as LoaderIcon
 } from "lucide-react";
 
 export default function FactoryIQPortal() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [activeModule, setActiveModule] = useState("dashboard");
   const [productionData, setProductionData] = useState(generateProductionData());
   const [lastUpdated, setLastUpdated] = useState(new Date());
 
+  const [loginData, setLoginData] = useState({
+    email: "admin@factoryiq.nexgile.com",
+    password: "••••••••"
+  });
+
   useEffect(() => {
-    const interval = setInterval(() => {
-      setProductionData(generateProductionData());
-      setLastUpdated(new Date());
-    }, 60000);
-    return () => clearInterval(interval);
-  }, []);
+    if (isLoggedIn) {
+      const interval = setInterval(() => {
+        setProductionData(generateProductionData());
+        setLastUpdated(new Date());
+      }, 60000);
+      return () => clearInterval(interval);
+    }
+  }, [isLoggedIn]);
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoggingIn(true);
+    
+    // Simulate high-security authentication delay
+    setTimeout(() => {
+      setIsLoggedIn(true);
+      setIsLoggingIn(false);
+      toast({
+        title: "Authentication Successful",
+        description: "Secure terminal access granted. Synchronizing global manufacturing nodes...",
+      });
+    }, 15000);
+  };
 
   const current = productionData[productionData.length - 1];
 
@@ -73,11 +87,112 @@ export default function FactoryIQPortal() {
     });
   };
 
+  if (!isLoggedIn) {
+    return (
+      <div className="min-h-screen w-full flex items-center justify-center bg-[#f0f2f5] p-6 relative overflow-hidden">
+        {/* Background Decorative Elements */}
+        <div className="absolute top-0 left-0 w-full h-1 bg-slate-950" />
+        <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
+          <ZapIcon className="size-96 text-slate-900" />
+        </div>
+
+        <div className="w-full max-w-[420px] space-y-8 animate-in fade-in zoom-in duration-700">
+          <div className="flex flex-col items-center text-center space-y-2">
+            <div className="size-16 bg-slate-950 rounded-2xl flex items-center justify-center shadow-2xl mb-4 group hover:scale-105 transition-transform duration-500">
+              <ZapIcon className="size-8 text-white fill-white" />
+            </div>
+            <h1 className="text-3xl font-black tracking-tighter text-slate-900 uppercase">
+              Factory<span className="text-primary">IQ</span>
+            </h1>
+            <p className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-500">
+              Manufacturing Excellence Portal
+            </p>
+          </div>
+
+          <Card className="border-none shadow-[0_20px_50px_rgba(0,0,0,0.1)] overflow-hidden bg-white/80 backdrop-blur-xl">
+            <div className="h-1.5 w-full bg-gradient-to-r from-primary via-accent to-primary animate-pulse" />
+            <CardHeader className="space-y-1 pb-8">
+              <CardTitle className="text-xl font-bold">Secure Terminal Access</CardTitle>
+              <CardDescription className="text-xs font-medium text-slate-500">
+                Authorized Personnel Only. Enterprise Encrypted Connection.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleLogin} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="email" className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Global Identity (Email)</Label>
+                  <div className="relative">
+                    <UserIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
+                    <Input 
+                      id="email" 
+                      type="email" 
+                      value={loginData.email}
+                      onChange={(e) => setLoginData({...loginData, email: e.target.value})}
+                      className="pl-10 h-12 bg-slate-50 border-slate-200 focus:ring-primary/20" 
+                      required 
+                    />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center">
+                    <Label htmlFor="password" className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Precision Key (Password)</Label>
+                    <button type="button" className="text-[10px] font-black text-primary uppercase tracking-tighter hover:underline">Reset Key</button>
+                  </div>
+                  <div className="relative">
+                    <LockIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
+                    <Input 
+                      id="password" 
+                      type="password" 
+                      value={loginData.password}
+                      onChange={(e) => setLoginData({...loginData, password: e.target.value})}
+                      className="pl-10 h-12 bg-slate-50 border-slate-200 focus:ring-primary/20" 
+                      required 
+                    />
+                  </div>
+                </div>
+                <Button 
+                  type="submit" 
+                  disabled={isLoggingIn}
+                  className="w-full h-12 bg-slate-950 hover:bg-slate-800 text-white font-black uppercase tracking-widest text-[11px] shadow-xl group"
+                >
+                  {isLoggingIn ? (
+                    <div className="flex items-center gap-2">
+                      <LoaderIcon className="size-4 animate-spin" />
+                      Authenticating Access...
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      Initialize Session
+                      <ArrowIcon className="size-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  )}
+                </Button>
+              </form>
+            </CardContent>
+            <CardFooter className="bg-slate-50/50 border-t py-4 flex flex-col space-y-3">
+              <div className="flex items-center gap-2 text-[9px] font-bold text-emerald-600 uppercase">
+                <ShieldIcon className="size-3" />
+                End-to-End Encryption Active
+              </div>
+            </CardFooter>
+          </Card>
+
+          <div className="text-center space-y-4">
+            <p className="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em]">
+              © 2024 NEXGILE TECHNOLOGIES | SECURE PORTAL v5.4.2
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const renderModule = () => {
     switch (activeModule) {
       case "dashboard":
         return (
           <div className="space-y-6 animate-in fade-in duration-500">
+            {/* PRECISE DATA ON TOP */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
               <KPICard title="Global OEE" value={current.oee} unit="%" trend={1.84} icon={ActivityIcon} color="primary" />
               <KPICard title="Portfolio Health" value="84.2" unit="%" trend={0.12} icon={TrendingIcon} color="success" />
@@ -86,6 +201,7 @@ export default function FactoryIQPortal() {
               <KPICard title="Active NCRs" value="14" unit="active" trend={-8.12} icon={AlertIcon} color="destructive" />
               <KPICard title="Cycle Variance" value="0.124" unit="s" trend={0.02} icon={ClockIcon} color="warning" />
             </div>
+            
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
               <div className="xl:col-span-8"><ProductionCharts data={productionData} /></div>
               <div className="xl:col-span-4"><AnomalyDetector productionData={productionData} /></div>
@@ -101,11 +217,11 @@ export default function FactoryIQPortal() {
                 <h2 className="text-xl font-bold font-headline tracking-tight text-slate-900">Program Portfolio Tracking</h2>
                 <p className="text-sm text-slate-500">End-to-end milestone visibility from R&D to Mass Production.</p>
               </div>
-              <Button onClick={() => toast({ title: "New Program", description: "Launching NPI Configuration Wizard..." })} className="gap-2 bg-primary font-bold">
+              <Button onClick={() => toast({ title: "New Program", description: "Launching NPI Configuration Wizard..." })} className="gap-2 bg-primary font-bold shadow-lg shadow-primary/20">
                 <PlusIcon className="size-4" /> Initialize Program
               </Button>
             </div>
-            <Card className="border-slate-200/60 shadow-sm overflow-hidden">
+            <Card className="border-slate-200/60 shadow-sm overflow-hidden bg-white">
               <Table>
                 <TableHeader>
                   <TableRow className="bg-slate-50/50 hover:bg-slate-50/50 border-b">
@@ -173,7 +289,7 @@ export default function FactoryIQPortal() {
               </Card>
               <Card className="bg-white border-slate-200/60 shadow-sm">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Active Manufacturing Node</CardTitle>
+                  <CardTitle className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Active Manufacturing Nodes</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="text-4xl font-black font-headline tracking-tighter text-slate-900">342 Lines</div>
@@ -202,7 +318,7 @@ export default function FactoryIQPortal() {
       case "quality":
         return (
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 animate-in slide-in-from-right-4 duration-500">
-            <Card className="xl:col-span-8 border-slate-200/60 shadow-sm overflow-hidden">
+            <Card className="xl:col-span-8 border-slate-200/60 shadow-sm overflow-hidden bg-white">
               <CardHeader className="flex flex-row items-center justify-between border-b bg-slate-50/50 py-4">
                 <div>
                   <CardTitle className="text-lg font-bold text-slate-900">NCR & CAPA Quality Ledger</CardTitle>
@@ -248,7 +364,7 @@ export default function FactoryIQPortal() {
             </Card>
 
             <div className="xl:col-span-4 space-y-6">
-              <Card className="border-slate-200/60 shadow-sm">
+              <Card className="border-slate-200/60 shadow-sm bg-white">
                 <CardHeader>
                   <CardTitle className="text-lg font-bold text-slate-900">Compliance & Certifications</CardTitle>
                   <CardDescription className="text-xs">Industry credentials and audit-ready artifacts.</CardDescription>
@@ -274,7 +390,7 @@ export default function FactoryIQPortal() {
                       </Button>
                     </div>
                   ))}
-                  <Button className="w-full mt-4 bg-slate-900 text-white hover:bg-slate-800 font-black text-[10px] uppercase tracking-widest py-6" onClick={() => toast({ title: "Portal Redirect", description: "Loading External Audit Dashboard..." })}>
+                  <Button className="w-full mt-4 bg-slate-900 text-white hover:bg-slate-800 font-black text-[10px] uppercase tracking-widest py-6 shadow-xl" onClick={() => toast({ title: "Portal Redirect", description: "Loading External Audit Dashboard..." })}>
                     Manage Global Audits
                   </Button>
                 </CardContent>
@@ -307,14 +423,14 @@ export default function FactoryIQPortal() {
                 </Card>
               ))}
             </div>
-            <Card className="border-slate-200/60 shadow-sm overflow-hidden">
+            <Card className="border-slate-200/60 shadow-sm overflow-hidden bg-white">
               <CardHeader className="flex flex-row items-center justify-between border-b py-4">
                 <CardTitle className="text-lg font-bold text-slate-900">Inventory & Material Master</CardTitle>
                 <div className="flex gap-2">
                   <Button variant="outline" size="sm" className="font-bold" onClick={() => toast({ title: "Export Ledger", description: "Generating encrypted CSV material report..." })}>
                     <DownloadIcon className="size-4 mr-2" /> Export
                   </Button>
-                  <Button size="sm" className="font-bold bg-primary" onClick={() => toast({ title: "Material Portal", description: "Accessing Enterprise Material Master..." })}>
+                  <Button size="sm" className="font-bold bg-primary shadow-md shadow-primary/20" onClick={() => toast({ title: "Material Portal", description: "Accessing Enterprise Material Master..." })}>
                     Manage Materials
                   </Button>
                 </div>
@@ -363,7 +479,7 @@ export default function FactoryIQPortal() {
       case "after-sales":
         return (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-in slide-in-from-right-4 duration-500">
-            <Card className="lg:col-span-8 border-slate-200/60 shadow-sm">
+            <Card className="lg:col-span-8 border-slate-200/60 shadow-sm bg-white">
               <CardHeader className="flex flex-row items-center justify-between py-5">
                 <div>
                   <CardTitle className="text-lg font-bold text-slate-900">Active Service & RMA Pipeline</CardTitle>
@@ -421,7 +537,7 @@ export default function FactoryIQPortal() {
                   </Button>
                 </CardContent>
               </Card>
-              <Card className="border-slate-200/60 shadow-sm">
+              <Card className="border-slate-200/60 shadow-sm bg-white">
                 <CardHeader>
                   <CardTitle className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Spare Parts Depot</CardTitle>
                 </CardHeader>
@@ -469,7 +585,7 @@ export default function FactoryIQPortal() {
               className="bg-white border-slate-300 shadow-sm gap-2 h-10 px-5 text-[10px] font-black uppercase tracking-widest hover:bg-slate-950 hover:text-white transition-all duration-300 group"
             >
               <RefreshIcon className="size-4 text-primary group-hover:rotate-180 transition-transform duration-700" />
-              Force Sync
+              Force Precision Sync
             </Button>
           </div>
         </div>
