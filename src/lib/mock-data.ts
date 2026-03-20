@@ -37,6 +37,7 @@ export interface SupplyItem {
   location: string;
   leadTime: string;
   category: 'Electronic' | 'Mechanical' | 'Assembly';
+  value: number;
 }
 
 export interface RMAItem {
@@ -81,6 +82,9 @@ export const PROGRAMS: Program[] = [
   { id: 'PRJ-24-009', name: 'Edge AI Gateway Core', health: 'Green', status: 'R&D', milestone: 'Alpha Build', site: 'Tel Aviv, IL', owner: 'Noam Levi', progress: 28, phase: 'R&D' },
   { id: 'PRJ-24-010', name: 'Subsea Fiber Module', health: 'Green', status: 'NPI Phase', milestone: 'Pressure Test', site: 'Bergen, NO', owner: 'Erik Solbakken', progress: 52, phase: 'NPI' },
   { id: 'PRJ-24-011', name: 'Autonomous Tractor Brain', health: 'Yellow', status: 'Production', milestone: 'Field Trial', site: 'Des Moines, IA', owner: 'Bethany Miller', progress: 91, phase: 'Production' },
+  { id: 'PRJ-24-012', name: 'Smart Grid Monitor', health: 'Green', status: 'NPI Phase', milestone: 'UAT', site: 'Chicago, IL', owner: 'Chris Evans', progress: 77, phase: 'NPI' },
+  { id: 'PRJ-24-013', name: 'Deep Sea Sonar X', health: 'Green', status: 'Production', milestone: 'Scale Out', site: 'Seattle, WA', owner: 'Anna Scott', progress: 98, phase: 'Production' },
+  { id: 'PRJ-24-014', name: 'Bio-Metric Scanner', health: 'Yellow', status: 'R&D', milestone: 'Seed Testing', site: 'Boston, MA', owner: 'Tom Hardy', progress: 33, phase: 'R&D' },
 ];
 
 export const QUALITY_EVENTS: QualityEvent[] = [
@@ -92,18 +96,21 @@ export const QUALITY_EVENTS: QualityEvent[] = [
   { id: 'CAPA-4420', type: 'CAPA', status: 'Open', description: 'ESD protection circuit failure trend', severity: 'High', date: '2024-03-15' },
   { id: 'AUD-010', type: 'Audit', status: 'In Review', description: 'Environmental Sustainability Audit', severity: 'Medium', date: '2024-03-16' },
   { id: 'NCR-8901', type: 'NCR', status: 'Open', description: 'Material certificate missing for batch A2', severity: 'Medium', date: '2024-03-18' },
+  { id: 'NCR-8902', type: 'NCR', status: 'Open', description: 'Visual defect on enclosure panel', severity: 'Low', date: '2024-03-19' },
+  { id: 'CAPA-4433', type: 'CAPA', status: 'Open', description: 'Recurring pick-and-place nozzle clogs', severity: 'Medium', date: '2024-03-20' },
 ];
 
 export const SUPPLY_CHAIN: SupplyItem[] = [
-  { id: 'IC-7742', name: 'Microprocessor 5nm', stock: 12540, status: 'Active', location: 'Wh-A1', leadTime: '12 weeks', category: 'Electronic' },
-  { id: 'CAP-221', name: 'Tantalum Capacitor', stock: 450, status: 'EOL', location: 'Wh-C4', leadTime: '24 weeks', category: 'Electronic' },
-  { id: 'CON-991', name: 'Gold Connector Pins', stock: 850, status: 'LTB', location: 'Wh-B2', leadTime: '8 weeks', category: 'Assembly' },
-  { id: 'MCH-001', name: 'Aluminium Chassis V4', stock: 3200, status: 'Active', location: 'Wh-D1', leadTime: '6 weeks', category: 'Mechanical' },
-  { id: 'RES-104', name: 'Precision Resistor Pack', stock: 54000, status: 'Active', location: 'Wh-A2', leadTime: '4 weeks', category: 'Electronic' },
-  { id: 'PCB-552', name: 'High-Density Interconnect', stock: 1200, status: 'Active', location: 'Wh-E1', leadTime: '5 weeks', category: 'Assembly' },
-  { id: 'BAT-112', name: 'Li-Ion Cell Module', stock: 8900, status: 'Active', location: 'Wh-F2', leadTime: '10 weeks', category: 'Electronic' },
-  { id: 'THM-009', name: 'Advanced Heat Sink', stock: 2100, status: 'Active', location: 'Wh-D3', leadTime: '3 weeks', category: 'Mechanical' },
-  { id: 'SCR-330', name: 'Titanium Fastener Kit', stock: 15400, status: 'Active', location: 'Wh-D4', leadTime: '2 weeks', category: 'Mechanical' },
+  { id: 'IC-7742', name: 'Microprocessor 5nm', stock: 12540, status: 'Active', location: 'Wh-A1', leadTime: '12 weeks', category: 'Electronic', value: 850000 },
+  { id: 'CAP-221', name: 'Tantalum Capacitor', stock: 450, status: 'EOL', location: 'Wh-C4', leadTime: '24 weeks', category: 'Electronic', value: 12000 },
+  { id: 'CON-991', name: 'Gold Connector Pins', stock: 850, status: 'LTB', location: 'Wh-B2', leadTime: '8 weeks', category: 'Assembly', value: 45000 },
+  { id: 'MCH-001', name: 'Aluminium Chassis V4', stock: 3200, status: 'Active', location: 'Wh-D1', leadTime: '6 weeks', category: 'Mechanical', value: 240000 },
+  { id: 'RES-104', name: 'Precision Resistor Pack', stock: 54000, status: 'Active', location: 'Wh-A2', leadTime: '4 weeks', category: 'Electronic', value: 54000 },
+  { id: 'PCB-552', name: 'High-Density Interconnect', stock: 1200, status: 'Active', location: 'Wh-E1', leadTime: '5 weeks', category: 'Assembly', value: 180000 },
+  { id: 'BAT-112', name: 'Li-Ion Cell Module', stock: 8900, status: 'Active', location: 'Wh-F2', leadTime: '10 weeks', category: 'Electronic', value: 1200000 },
+  { id: 'THM-009', name: 'Advanced Heat Sink', stock: 2100, status: 'Active', location: 'Wh-D3', leadTime: '3 weeks', category: 'Mechanical', value: 65000 },
+  { id: 'SCR-330', name: 'Titanium Fastener Kit', stock: 15400, status: 'Active', location: 'Wh-D4', leadTime: '2 weeks', category: 'Mechanical', value: 32000 },
+  { id: 'FAN-102', name: 'Industrial Cooling Fan', stock: 600, status: 'Active', location: 'Wh-D5', leadTime: '4 weeks', category: 'Mechanical', value: 28000 },
 ];
 
 export const LINE_STATUSES = [
@@ -127,4 +134,6 @@ export const RMA_REPAIRS: RMAItem[] = [
   { id: 'RMA-9906', product: 'Compute Node X1', customer: 'Amazon AWS', status: 'Repair', date: '2024-03-16', priority: 'High' },
   { id: 'RMA-9907', product: 'Vision Sensor Hub', customer: 'Nvidia', status: 'Testing', date: '2024-03-17', priority: 'Normal' },
   { id: 'RMA-9908', product: 'Industrial Robot Arm', customer: 'Fanuc', status: 'Triage', date: '2024-03-19', priority: 'High' },
+  { id: 'RMA-9909', product: 'Edge Gateway 2.0', customer: 'Google Cloud', status: 'Repair', date: '2024-03-20', priority: 'Normal' },
+  { id: 'RMA-9910', product: 'Satellite Transceiver', customer: 'SpaceX', status: 'Testing', date: '2024-03-21', priority: 'High' },
 ];

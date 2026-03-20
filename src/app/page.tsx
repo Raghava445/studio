@@ -16,8 +16,21 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { 
+  BarChart, 
+  Bar, 
+  XAxis, 
+  YAxis, 
+  CartesianGrid, 
+  Tooltip as RechartsTooltip, 
+  ResponsiveContainer, 
+  LineChart, 
+  Line,
+  PieChart,
+  Pie,
+  Cell
+} from "recharts";
 
-// Real lucide-react icons check
 import { 
   Activity as ActivityIcon, 
   ShieldCheck as ShieldIcon, 
@@ -36,7 +49,9 @@ import {
   Zap as ZapIcon,
   Lock as LockIcon,
   User as UserIcon,
-  Loader2 as LoaderIcon
+  Loader2 as LoaderIcon,
+  BarChart3 as StatsIcon,
+  PieChart as PieIcon
 } from "lucide-react";
 
 export default function FactoryIQPortal() {
@@ -65,7 +80,6 @@ export default function FactoryIQPortal() {
     e.preventDefault();
     setIsLoggingIn(true);
     
-    // Simulate high-security authentication delay
     setTimeout(() => {
       setIsLoggedIn(true);
       setIsLoggingIn(false);
@@ -97,63 +111,63 @@ export default function FactoryIQPortal() {
 
   if (!isLoggedIn) {
     return (
-      <div className="min-h-screen w-full flex items-center justify-center bg-[#f0f2f5] p-6 relative overflow-hidden">
-        {/* Background Decorative Elements */}
-        <div className="absolute top-0 left-0 w-full h-1 bg-slate-950" />
-        <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
-          <ZapIcon className="size-96 text-slate-900" />
+      <div className="h-screen w-full flex items-center justify-center bg-slate-950 p-6 relative overflow-hidden">
+        {/* Animated Background Depth */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
+          <div className="absolute top-[-10%] left-[-10%] size-[600px] rounded-full bg-primary/20 blur-[120px] animate-pulse" />
+          <div className="absolute bottom-[-10%] right-[-10%] size-[600px] rounded-full bg-accent/20 blur-[120px] animate-pulse delay-700" />
         </div>
 
-        <div className="w-full max-w-[420px] space-y-8 animate-in fade-in zoom-in duration-700">
-          <div className="flex flex-col items-center text-center space-y-2">
-            <div className="size-16 bg-slate-950 rounded-2xl flex items-center justify-center shadow-2xl mb-4 group hover:scale-105 transition-transform duration-500">
-              <ZapIcon className="size-8 text-white fill-white" />
+        <div className="w-full max-w-[440px] space-y-8 relative z-10 animate-in fade-in zoom-in duration-700">
+          <div className="flex flex-col items-center text-center space-y-3">
+            <div className="size-20 bg-primary rounded-2xl flex items-center justify-center shadow-[0_0_40px_rgba(var(--primary),0.3)] mb-4 group hover:scale-105 transition-transform duration-500">
+              <ZapIcon className="size-10 text-white fill-white" />
             </div>
-            <h1 className="text-3xl font-black tracking-tighter text-slate-900 uppercase">
+            <h1 className="text-4xl font-black tracking-tighter text-white uppercase">
               Factory<span className="text-primary">IQ</span>
             </h1>
-            <p className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-500">
+            <p className="text-[10px] font-black uppercase tracking-[0.5em] text-slate-400">
               Manufacturing Excellence Portal
             </p>
           </div>
 
-          <Card className="border-none shadow-[0_20px_50px_rgba(0,0,0,0.1)] overflow-hidden bg-white/80 backdrop-blur-xl">
-            <div className="h-1.5 w-full bg-gradient-to-r from-primary via-accent to-primary animate-pulse" />
-            <CardHeader className="space-y-1 pb-8">
-              <CardTitle className="text-xl font-bold">Secure Terminal Access</CardTitle>
-              <CardDescription className="text-xs font-medium text-slate-500">
-                Authorized Personnel Only. Enterprise Encrypted Connection.
+          <Card className="border-white/10 shadow-2xl overflow-hidden bg-slate-900/60 backdrop-blur-2xl border">
+            <div className="h-1 w-full bg-gradient-to-r from-primary via-accent to-primary animate-pulse" />
+            <CardHeader className="space-y-1 pb-8 text-center pt-8">
+              <CardTitle className="text-2xl font-bold text-white">Terminal Access</CardTitle>
+              <CardDescription className="text-xs font-medium text-slate-400">
+                Enterprise Encrypted Protocol Active.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handleLogin} className="space-y-4">
+              <form onSubmit={handleLogin} className="space-y-5">
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Global Identity (Email)</Label>
+                  <Label htmlFor="email" className="text-[9px] font-black uppercase text-slate-500 tracking-widest pl-1">Global Identity</Label>
                   <div className="relative">
-                    <UserIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
+                    <UserIcon className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-slate-500" />
                     <Input 
                       id="email" 
                       type="email" 
                       value={loginData.email}
                       onChange={(e) => setLoginData({...loginData, email: e.target.value})}
-                      className="pl-10 h-12 bg-slate-50 border-slate-200 focus:ring-primary/20" 
+                      className="pl-12 h-14 bg-slate-950/50 border-white/5 focus:border-primary text-white rounded-xl" 
                       required 
                     />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <Label htmlFor="password" className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Precision Key (Password)</Label>
-                    <button type="button" className="text-[10px] font-black text-primary uppercase tracking-tighter hover:underline">Reset Key</button>
+                  <div className="flex justify-between items-center px-1">
+                    <Label htmlFor="password" className="text-[9px] font-black uppercase text-slate-500 tracking-widest">Precision Key</Label>
+                    <button type="button" className="text-[9px] font-black text-primary uppercase hover:underline">Reset Key</button>
                   </div>
                   <div className="relative">
-                    <LockIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
+                    <LockIcon className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-slate-500" />
                     <Input 
                       id="password" 
                       type="password" 
                       value={loginData.password}
                       onChange={(e) => setLoginData({...loginData, password: e.target.value})}
-                      className="pl-10 h-12 bg-slate-50 border-slate-200 focus:ring-primary/20" 
+                      className="pl-12 h-14 bg-slate-950/50 border-white/5 focus:border-primary text-white rounded-xl" 
                       required 
                     />
                   </div>
@@ -161,11 +175,11 @@ export default function FactoryIQPortal() {
                 <Button 
                   type="submit" 
                   disabled={isLoggingIn}
-                  className="w-full h-12 bg-slate-950 hover:bg-slate-800 text-white font-black uppercase tracking-widest text-[11px] shadow-xl group"
+                  className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-[11px] shadow-xl rounded-xl group transition-all duration-300"
                 >
                   {isLoggingIn ? (
-                    <div className="flex items-center gap-2">
-                      <LoaderIcon className="size-4 animate-spin" />
+                    <div className="flex items-center gap-3">
+                      <LoaderIcon className="size-5 animate-spin" />
                       Authenticating Access...
                     </div>
                   ) : (
@@ -177,19 +191,17 @@ export default function FactoryIQPortal() {
                 </Button>
               </form>
             </CardContent>
-            <CardFooter className="bg-slate-50/50 border-t py-4 flex flex-col space-y-3">
-              <div className="flex items-center gap-2 text-[9px] font-bold text-emerald-600 uppercase">
-                <ShieldIcon className="size-3" />
-                End-to-End Encryption Active
+            <CardFooter className="bg-slate-950/30 border-t border-white/5 py-5 flex flex-col items-center">
+              <div className="flex items-center gap-2 text-[10px] font-black text-emerald-500 uppercase tracking-widest">
+                <ShieldIcon className="size-3.5" />
+                Secure Protocol Active
               </div>
             </CardFooter>
           </Card>
 
-          <div className="text-center space-y-4">
-            <p className="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em]">
-              © 2024 NEXGILE TECHNOLOGIES | SECURE PORTAL v5.4.2
-            </p>
-          </div>
+          <p className="text-center text-[9px] font-black text-slate-600 uppercase tracking-[0.3em]">
+            © 2024 NEXGILE TECHNOLOGIES | SECURE PORTAL v5.4.2
+          </p>
         </div>
       </div>
     );
@@ -200,7 +212,6 @@ export default function FactoryIQPortal() {
       case "dashboard":
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-            {/* PRECISE DATA ON TOP */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
               <KPICard title="Global OEE" value={current.oee} unit="%" trend={1.84} icon={ActivityIcon} color="primary" />
               <KPICard title="Portfolio Health" value="84.225" unit="%" trend={0.12} icon={TrendingIcon} color="success" />
@@ -220,103 +231,125 @@ export default function FactoryIQPortal() {
       case "programs":
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-right-8 duration-700">
-            <div className="flex items-center justify-between">
-              <div className="space-y-1">
-                <h2 className="text-xl font-bold font-headline tracking-tight text-slate-900">Program Portfolio Tracking</h2>
-                <p className="text-sm text-slate-500">End-to-end milestone visibility from R&D to Mass Production.</p>
-              </div>
-              <Button onClick={() => toast({ title: "New Program", description: "Launching NPI Configuration Wizard..." })} className="gap-2 bg-primary font-bold shadow-lg shadow-primary/20">
-                <PlusIcon className="size-4" /> Initialize Program
-              </Button>
-            </div>
-            <Card className="border-slate-200/60 shadow-sm overflow-hidden bg-white">
-              <Table>
-                <TableHeader>
-                  <TableRow className="bg-slate-50/50 hover:bg-slate-50/50 border-b">
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500 py-4">ID</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">Program Name</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">Health</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">Site</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">Phase</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">Progress</TableHead>
-                    <TableHead className="text-right pr-6"></TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {PROGRAMS.map((p) => (
-                    <TableRow key={p.id} className="hover:bg-slate-50/80 transition-colors border-b">
-                      <TableCell className="font-mono text-[10px] font-black text-primary">{p.id}</TableCell>
-                      <TableCell className="font-bold text-slate-800">{p.name}</TableCell>
-                      <TableCell>
-                        <Badge variant="outline" className={cn(
-                          "font-black uppercase text-[9px] px-2 py-0.5 border-none",
-                          p.health === 'Green' ? "bg-emerald-100 text-emerald-700" :
-                          p.health === 'Yellow' ? "bg-amber-100 text-amber-700" :
-                          "bg-destructive/10 text-destructive"
-                        )}>
-                          {p.health}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-sm font-medium text-slate-600">{p.site}</TableCell>
-                      <TableCell>
-                        <Badge variant="secondary" className="text-[9px] font-bold uppercase tracking-tighter bg-slate-200 text-slate-700">{p.phase}</Badge>
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex items-center gap-3 w-36">
-                          <Progress value={p.progress} className="h-1.5 bg-slate-100" />
-                          <span className="text-[10px] font-black text-slate-900">{p.progress}%</span>
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-right pr-6">
-                        <Button variant="ghost" size="sm" className="hover:bg-primary/10 hover:text-primary transition-all" onClick={() => toast({ title: "Technical Trace", description: `Fetching artifacts for ${p.id}...` })}>
-                          <ArrowIcon className="size-4" />
-                        </Button>
-                      </TableCell>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <Card className="lg:col-span-8 border-slate-200/60 shadow-sm overflow-hidden bg-white">
+                <CardHeader className="flex flex-row items-center justify-between border-b bg-slate-50/50 py-4">
+                  <div className="space-y-1">
+                    <CardTitle className="text-xl font-bold text-slate-900">Program Portfolio Tracking</CardTitle>
+                    <CardDescription className="text-xs">End-to-end milestone visibility from R&D to Mass Production.</CardDescription>
+                  </div>
+                  <Button onClick={() => toast({ title: "New Program", description: "Launching NPI Configuration Wizard..." })} className="gap-2 bg-primary font-bold shadow-lg shadow-primary/20">
+                    <PlusIcon className="size-4" /> Initialize Program
+                  </Button>
+                </CardHeader>
+                <Table>
+                  <TableHeader>
+                    <TableRow className="bg-slate-50/50 hover:bg-slate-50/50 border-b">
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500 py-4">ID</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Program Name</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Health</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Site</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Phase</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Progress</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </Card>
+                  </TableHeader>
+                  <TableBody>
+                    {PROGRAMS.map((p) => (
+                      <TableRow key={p.id} className="hover:bg-slate-50/80 transition-colors border-b">
+                        <TableCell className="font-mono text-[10px] font-black text-primary">{p.id}</TableCell>
+                        <TableCell className="font-bold text-slate-800">{p.name}</TableCell>
+                        <TableCell>
+                          <Badge variant="outline" className={cn(
+                            "font-black uppercase text-[9px] px-2 py-0.5 border-none",
+                            p.health === 'Green' ? "bg-emerald-100 text-emerald-700" :
+                            p.health === 'Yellow' ? "bg-amber-100 text-amber-700" :
+                            "bg-destructive/10 text-destructive"
+                          )}>
+                            {p.health}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-sm font-medium text-slate-600">{p.site}</TableCell>
+                        <TableCell>
+                          <Badge variant="secondary" className="text-[9px] font-bold uppercase tracking-tighter bg-slate-200 text-slate-700">{p.phase}</Badge>
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex items-center gap-3 w-36">
+                            <Progress value={p.progress} className="h-1.5 bg-slate-100" />
+                            <span className="text-[10px] font-black text-slate-900">{p.progress}%</span>
+                          </div>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </Card>
+
+              <div className="lg:col-span-4 space-y-6">
+                <Card className="border-slate-200/60 bg-white shadow-sm overflow-hidden">
+                  <CardHeader className="bg-slate-50/50 border-b py-4">
+                    <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-500 flex items-center gap-2">
+                      <StatsIcon className="size-4 text-primary" /> Phase Distribution
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="pt-6">
+                    <div className="h-[240px] w-full">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={[
+                          { name: 'R&D', count: PROGRAMS.filter(p => p.phase === 'R&D').length },
+                          { name: 'NPI', count: PROGRAMS.filter(p => p.phase === 'NPI').length },
+                          { name: 'Production', count: PROGRAMS.filter(p => p.phase === 'Production').length },
+                        ]}>
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                          <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fontSize: 10, fontWeight: 700}} />
+                          <YAxis axisLine={false} tickLine={false} tick={{fontSize: 10, fontWeight: 700}} />
+                          <RechartsTooltip />
+                          <Bar dataKey="count" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-primary text-white shadow-xl shadow-primary/20 border-none rounded-2xl overflow-hidden group">
+                  <CardContent className="p-6 relative">
+                    <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-125 transition-transform">
+                      <TrendingIcon className="size-24" />
+                    </div>
+                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] opacity-80 mb-2">Portfolio Velocity</h3>
+                    <div className="text-4xl font-black font-headline tracking-tighter">14.2% ↑</div>
+                    <p className="text-[11px] font-bold mt-2 opacity-90">AVERAGE NPI PROGRESS INCREASE SINCE LAST SYNC</p>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
           </div>
         );
 
       case "production":
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-right-8 duration-700">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="bg-white border-slate-200/60 shadow-sm animate-in zoom-in-95 duration-500">
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Global WIP Performance</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-4xl font-black font-headline tracking-tighter text-slate-900">8,421 Units</div>
-                  <p className="text-[10px] text-emerald-600 font-black mt-1 flex items-center gap-1">
-                    <TrendingIcon className="size-3" /> ▲ 14.82% FROM SHIFT TARGET
-                  </p>
-                </CardContent>
-              </Card>
-              <Card className="bg-white border-slate-200/60 shadow-sm animate-in zoom-in-95 duration-700">
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Active Manufacturing Nodes</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-4xl font-black font-headline tracking-tighter text-slate-900">{LINE_STATUSES.length} Lines</div>
-                  <p className="text-[10px] text-slate-400 font-bold mt-1 uppercase">Across 9 Global Facilities</p>
-                </CardContent>
-              </Card>
-              <Card className="bg-white border-slate-200/60 shadow-sm border-l-4 border-l-amber-500 animate-in zoom-in-95 duration-1000">
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Yield Variance Alert</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-4xl font-black font-headline tracking-tighter text-amber-600">0.7852%</div>
-                  <p className="text-[10px] text-amber-600 font-black mt-1">▼ 0.042% DEVIATION FROM SHIFT START</p>
-                </CardContent>
-              </Card>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              {[
+                { label: 'Total WIP Nodes', val: '8,421', sub: 'Across 9 sites', trend: '+14%', color: 'primary' },
+                { label: 'Site Capacity', val: '94.2%', sub: 'Global utilization', trend: '+2.4%', color: 'success' },
+                { label: 'Active Yield', val: '98.85%', sub: 'First pass rate', trend: '-0.02%', color: 'info' },
+                { label: 'Cycle Average', val: '3.82s', sub: 'Per core operation', trend: '-0.1s', color: 'accent' }
+              ].map((item, idx) => (
+                <Card key={idx} className="bg-white border-slate-200/60 shadow-sm overflow-hidden">
+                  <CardContent className="p-6">
+                    <span className="text-[10px] font-black uppercase text-slate-500 tracking-widest">{item.label}</span>
+                    <div className="text-3xl font-black font-headline tracking-tighter text-slate-900 mt-2">{item.val}</div>
+                    <p className="text-[10px] text-slate-400 font-bold mt-1 uppercase tracking-tighter">{item.sub}</p>
+                    <div className={cn(
+                      "mt-4 text-[10px] font-black px-2 py-0.5 rounded-full w-fit uppercase",
+                      item.trend.startsWith('+') ? "bg-emerald-100 text-emerald-700" : "bg-destructive/10 text-destructive"
+                    )}>{item.trend} VS SHIFT TARGET</div>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
             <div className="space-y-4">
-              <h3 className="font-black text-xs uppercase tracking-widest text-slate-900 flex items-center gap-2">
-                <ActivityIcon className="size-4 text-primary" /> Multi-Site Live Telemetry
+              <h3 className="font-black text-xs uppercase tracking-widest text-slate-900 flex items-center gap-2 px-1">
+                <ActivityIcon className="size-4 text-primary" /> Live Multi-Site Telemetry Grid
               </h3>
               <LineStatusGrid />
             </div>
@@ -328,8 +361,8 @@ export default function FactoryIQPortal() {
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 animate-in fade-in slide-in-from-right-8 duration-700">
             <Card className="xl:col-span-8 border-slate-200/60 shadow-sm overflow-hidden bg-white">
               <CardHeader className="flex flex-row items-center justify-between border-b bg-slate-50/50 py-4">
-                <div>
-                  <CardTitle className="text-lg font-bold text-slate-900">NCR & CAPA Quality Ledger</CardTitle>
+                <div className="space-y-1">
+                  <CardTitle className="text-xl font-bold text-slate-900">NCR & CAPA Quality Ledger</CardTitle>
                   <CardDescription className="text-xs">Real-time exception tracking and remediation workflows.</CardDescription>
                 </div>
                 <Button variant="outline" size="sm" className="font-bold border-slate-300" onClick={() => toast({ title: "Issue Logger", description: "Redirecting to Quality Management System..." })}>
@@ -341,7 +374,7 @@ export default function FactoryIQPortal() {
                   <TableRow className="border-b">
                     <TableHead className="font-bold text-[10px] uppercase text-slate-500">Event ID</TableHead>
                     <TableHead className="font-bold text-[10px] uppercase text-slate-500">Severity</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">Contextual Description</TableHead>
+                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">Description</TableHead>
                     <TableHead className="font-bold text-[10px] uppercase text-slate-500">Status</TableHead>
                     <TableHead className="font-bold text-[10px] uppercase text-slate-500 text-right pr-6">Trace</TableHead>
                   </TableRow>
@@ -372,35 +405,51 @@ export default function FactoryIQPortal() {
             </Card>
 
             <div className="xl:col-span-4 space-y-6">
+              <Card className="border-slate-200/60 bg-white shadow-sm overflow-hidden">
+                <CardHeader className="bg-slate-50/50 border-b py-4">
+                  <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-500">Severity Pareto</CardTitle>
+                </CardHeader>
+                <CardContent className="pt-8">
+                  <div className="h-[240px] w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={[
+                            { name: 'High', value: QUALITY_EVENTS.filter(e => e.severity === 'High').length },
+                            { name: 'Medium', value: QUALITY_EVENTS.filter(e => e.severity === 'Medium').length },
+                            { name: 'Low', value: QUALITY_EVENTS.filter(e => e.severity === 'Low').length },
+                          ]}
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={60}
+                          outerRadius={80}
+                          paddingAngle={5}
+                          dataKey="value"
+                        >
+                          <Cell fill="hsl(var(--destructive))" />
+                          <Cell fill="hsl(var(--primary))" />
+                          <Cell fill="hsl(var(--accent))" />
+                        </Pie>
+                        <RechartsTooltip />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </div>
+                </CardContent>
+              </Card>
               <Card className="border-slate-200/60 shadow-sm bg-white">
                 <CardHeader>
-                  <CardTitle className="text-lg font-bold text-slate-900">Compliance & Certifications</CardTitle>
-                  <CardDescription className="text-xs">Industry credentials and audit-ready artifacts.</CardDescription>
+                  <CardTitle className="text-lg font-bold text-slate-900">Compliance & Certs</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  {[
-                    { cert: 'ISO 9001:2015', expiry: 'DEC 2025', type: 'Quality Management' },
-                    { cert: 'AS9100D (Aerospace)', expiry: 'OCT 2024', type: 'Aerospace Standard' },
-                    { cert: 'IATF 16949 (Auto)', expiry: 'JAN 2026', type: 'Automotive Quality' }
-                  ].map(item => (
-                    <div key={item.cert} className="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-white hover:border-primary/50 transition-all shadow-sm group">
+                <CardContent className="space-y-3">
+                  {['ISO 9001:2015', 'AS9100D', 'IATF 16949'].map(cert => (
+                    <div key={cert} className="flex items-center justify-between p-3 rounded-lg border border-slate-100 bg-slate-50/50">
                       <div className="flex items-center gap-3">
-                        <div className="size-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 group-hover:bg-primary/10 group-hover:text-primary transition-colors">
-                          <ComplianceIcon className="size-5" />
-                        </div>
-                        <div>
-                          <p className="text-sm font-black text-slate-900 leading-none">{item.cert}</p>
-                          <p className="text-[9px] text-slate-500 font-bold mt-1 uppercase">{item.type} | EXP: {item.expiry}</p>
-                        </div>
+                        <ComplianceIcon className="size-4 text-primary" />
+                        <span className="text-[11px] font-black text-slate-800">{cert}</span>
                       </div>
-                      <Button variant="ghost" size="icon" className="group-hover:text-primary" onClick={() => toast({ title: "Bundle Sync", description: `Downloading compliance pack for ${item.cert}...` })}>
-                        <DownloadIcon className="size-4" />
-                      </Button>
+                      <Badge className="bg-emerald-500 text-white text-[8px] font-black border-none uppercase">Active</Badge>
                     </div>
                   ))}
-                  <Button className="w-full mt-4 bg-slate-900 text-white hover:bg-slate-800 font-black text-[10px] uppercase tracking-widest py-6 shadow-xl" onClick={() => toast({ title: "Portal Redirect", description: "Loading External Audit Dashboard..." })}>
-                    Manage Global Audits
-                  </Button>
                 </CardContent>
               </Card>
             </div>
@@ -410,139 +459,175 @@ export default function FactoryIQPortal() {
       case "supply-chain":
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-right-8 duration-700">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              {[
-                { label: 'Total Inventory Assets', val: '$148.25M', trend: '+2.14%', icon: PackageIcon },
-                { label: 'Inbound PO Queue', val: '512', trend: '+42', icon: TruckIcon },
-                { label: 'Risk Inventory (EOL)', val: '34', trend: '-2', icon: AlertIcon },
-                { label: 'Supplier OTD Score', val: '97.24', trend: '+0.15', icon: ShieldIcon }
-              ].map(item => (
-                <Card key={item.label} className="bg-white border-slate-200/60 shadow-sm group hover:border-primary/50 transition-all">
-                  <CardContent className="p-4 flex flex-col justify-between h-28">
-                    <div className="flex justify-between items-start">
-                      <span className="text-[10px] font-black uppercase text-slate-500 tracking-wider">{item.label}</span>
-                      <item.icon className="size-4 text-slate-400 group-hover:text-primary transition-colors" />
-                    </div>
-                    <div className="flex items-baseline justify-between">
-                      <span className="text-2xl font-black font-headline tracking-tighter text-slate-900">{item.val}</span>
-                      <span className="text-[10px] font-black text-emerald-600 uppercase">{item.trend}</span>
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+              <Card className="xl:col-span-8 border-slate-200/60 shadow-sm overflow-hidden bg-white">
+                <CardHeader className="flex flex-row items-center justify-between border-b py-4">
+                  <CardTitle className="text-xl font-bold text-slate-900">Inventory & Material Master</CardTitle>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm" className="font-bold" onClick={() => toast({ title: "Export Ledger", description: "Generating encrypted CSV material report..." })}>
+                      <DownloadIcon className="size-4 mr-2" /> Export
+                    </Button>
+                    <Button size="sm" className="font-bold bg-primary shadow-md shadow-primary/20" onClick={() => toast({ title: "Material Portal", description: "Accessing Enterprise Material Master..." })}>
+                      Manage Materials
+                    </Button>
+                  </div>
+                </CardHeader>
+                <Table>
+                  <TableHeader>
+                    <TableRow className="bg-slate-50/50">
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Material #</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Asset Name</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Category</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">Status</TableHead>
+                      <TableHead className="font-bold text-[10px] uppercase text-slate-500">On-Hand</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {SUPPLY_CHAIN.map(item => (
+                      <TableRow key={item.id} className="hover:bg-slate-50/80 transition-colors">
+                        <TableCell className="font-mono text-[10px] font-black text-primary">{item.id}</TableCell>
+                        <TableCell className="font-bold text-slate-800 text-xs">{item.name}</TableCell>
+                        <TableCell><Badge variant="secondary" className="text-[9px] font-bold bg-slate-200 text-slate-700">{item.category}</Badge></TableCell>
+                        <TableCell>
+                          <Badge className={cn(
+                            "text-[9px] font-black px-2 py-0.5 border-none",
+                            item.status === 'Active' ? "bg-emerald-100 text-emerald-700" : "bg-destructive/10 text-destructive"
+                          )}>
+                            {item.status}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="font-mono text-[11px] font-black text-slate-900">{item.stock.toLocaleString()}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </Card>
+
+              <div className="xl:col-span-4 space-y-6">
+                <Card className="border-slate-200/60 bg-white shadow-sm overflow-hidden">
+                  <CardHeader className="bg-slate-50/50 border-b py-4">
+                    <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-500">Valuation by Category</CardTitle>
+                  </CardHeader>
+                  <CardContent className="pt-8">
+                    <div className="h-[240px] w-full">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={[
+                          { name: 'Electronic', val: SUPPLY_CHAIN.filter(s => s.category === 'Electronic').reduce((acc, curr) => acc + curr.value, 0) / 1000 },
+                          { name: 'Mechanical', val: SUPPLY_CHAIN.filter(s => s.category === 'Mechanical').reduce((acc, curr) => acc + curr.value, 0) / 1000 },
+                          { name: 'Assembly', val: SUPPLY_CHAIN.filter(s => s.category === 'Assembly').reduce((acc, curr) => acc + curr.value, 0) / 1000 },
+                        ]}>
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                          <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fontSize: 9, fontWeight: 700}} />
+                          <YAxis axisLine={false} tickLine={false} tick={{fontSize: 9, fontWeight: 700}} unit="k" />
+                          <RechartsTooltip />
+                          <Bar dataKey="val" fill="hsl(var(--accent))" radius={[4, 4, 0, 0]} />
+                        </BarChart>
+                      </ResponsiveContainer>
                     </div>
                   </CardContent>
                 </Card>
-              ))}
+                <Card className="border-slate-200 bg-amber-50 shadow-sm border-l-4 border-l-amber-500">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-[10px] font-black uppercase text-amber-600 tracking-widest flex items-center gap-2">
+                      <AlertIcon className="size-3.5" /> Obsolescence Risk
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-3xl font-black font-headline tracking-tighter text-amber-700">34 Items</div>
+                    <p className="text-[10px] text-amber-600 font-bold mt-1">REQUIRING IMMEDIATE LTB/REDESIGN REVIEW</p>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
-            <Card className="border-slate-200/60 shadow-sm overflow-hidden bg-white">
-              <CardHeader className="flex flex-row items-center justify-between border-b py-4">
-                <CardTitle className="text-lg font-bold text-slate-900">Inventory & Material Master</CardTitle>
-                <div className="flex gap-2">
-                  <Button variant="outline" size="sm" className="font-bold" onClick={() => toast({ title: "Export Ledger", description: "Generating encrypted CSV material report..." })}>
-                    <DownloadIcon className="size-4 mr-2" /> Export
-                  </Button>
-                  <Button size="sm" className="font-bold bg-primary shadow-md shadow-primary/20" onClick={() => toast({ title: "Material Portal", description: "Accessing Enterprise Material Master..." })}>
-                    Manage Materials
-                  </Button>
-                </div>
-              </CardHeader>
-              <Table>
-                <TableHeader>
-                  <TableRow className="bg-slate-50/50">
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">Material #</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">Asset Description</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">Category</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">Lifecycle</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">On-Hand</TableHead>
-                    <TableHead className="font-bold text-[10px] uppercase text-slate-500">Lead Time</TableHead>
-                    <TableHead className="text-right pr-6"></TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {SUPPLY_CHAIN.map(item => (
-                    <TableRow key={item.id} className="hover:bg-slate-50/80 transition-colors">
-                      <TableCell className="font-mono text-[10px] font-black text-primary">{item.id}</TableCell>
-                      <TableCell className="font-bold text-slate-800 text-xs">{item.name}</TableCell>
-                      <TableCell><Badge variant="secondary" className="text-[9px] font-bold bg-slate-200 text-slate-700">{item.category}</Badge></TableCell>
-                      <TableCell>
-                        <Badge className={cn(
-                          "text-[9px] font-black px-2 py-0.5 border-none",
-                          item.status === 'Active' ? "bg-emerald-100 text-emerald-700" : "bg-destructive/10 text-destructive"
-                        )}>
-                          {item.status}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="font-mono text-[11px] font-black text-slate-900">{item.stock.toLocaleString()}</TableCell>
-                      <TableCell className="text-[10px] font-bold text-slate-500">{item.leadTime}</TableCell>
-                      <TableCell className="text-right pr-6">
-                        <Button variant="ghost" size="sm" className="hover:text-primary" onClick={() => toast({ title: "Asset History", description: `Loading material movements for ${item.id}...` })}>
-                          <HistoryIcon className="size-4" />
-                        </Button>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </Card>
           </div>
         );
 
       case "after-sales":
         return (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-in fade-in slide-in-from-right-8 duration-700">
-            <Card className="lg:col-span-8 border-slate-200/60 shadow-sm bg-white">
-              <CardHeader className="flex flex-row items-center justify-between py-5">
+            <Card className="lg:col-span-8 border-slate-200/60 shadow-sm bg-white overflow-hidden">
+              <CardHeader className="flex flex-row items-center justify-between py-5 border-b bg-slate-50/50">
                 <div>
-                  <CardTitle className="text-lg font-bold text-slate-900">Active Service & RMA Pipeline</CardTitle>
+                  <CardTitle className="text-xl font-bold text-slate-900">Active RMA Pipeline</CardTitle>
                   <CardDescription className="text-xs">Precision diagnostics and repair queue management.</CardDescription>
                 </div>
                 <Button variant="outline" size="sm" className="font-bold border-slate-300" onClick={() => toast({ title: "Service Request", description: "Initializing global RMA wizard..." })}>
                   <PlusIcon className="size-4 mr-2" /> New Request
                 </Button>
               </CardHeader>
-              <CardContent className="space-y-4">
-                {RMA_REPAIRS.map(rma => (
-                  <div key={rma.id} className="p-4 rounded-xl border border-slate-200 bg-white flex items-center justify-between group hover:border-primary/50 transition-all shadow-sm">
-                    <div className="flex gap-4">
-                      <div className="size-12 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 group-hover:bg-primary/10 group-hover:text-primary transition-colors">
-                        <RepairIcon className="size-6" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h5 className="font-black text-sm text-slate-900">{rma.id} - {rma.product}</h5>
-                          {rma.priority === 'High' && <Badge className="bg-destructive text-[8px] font-black text-white uppercase tracking-widest px-1.5 border-none">Urgent</Badge>}
+              <CardContent className="p-0">
+                <div className="divide-y">
+                  {RMA_REPAIRS.map(rma => (
+                    <div key={rma.id} className="p-4 flex items-center justify-between group hover:bg-slate-50 transition-all">
+                      <div className="flex gap-4">
+                        <div className="size-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 group-hover:bg-primary/10 group-hover:text-primary transition-colors">
+                          <RepairIcon className="size-5" />
                         </div>
-                        <p className="text-[11px] text-slate-500 font-bold mt-0.5">CUSTOMER: {rma.customer} | STATUS: <span className="text-primary">{rma.status}</span></p>
-                        <p className="text-[10px] font-black text-primary mt-1 uppercase tracking-tighter">SLA DEADLINE: {rma.date}</p>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <h5 className="font-black text-xs text-slate-900">{rma.id} - {rma.product}</h5>
+                            {rma.priority === 'High' && <Badge className="bg-destructive text-[7px] font-black text-white uppercase tracking-widest px-1.5 border-none">Urgent</Badge>}
+                          </div>
+                          <p className="text-[10px] text-slate-500 font-bold mt-0.5">{rma.customer} | STATUS: <span className="text-primary">{rma.status}</span></p>
+                        </div>
                       </div>
+                      <Button variant="ghost" className="font-black text-[9px] uppercase text-slate-500 hover:text-primary h-8" onClick={() => toast({ title: "Diagnostic Sync", description: `Loading technical dump for ${rma.id}...` })}>
+                        Trace
+                      </Button>
                     </div>
-                    <Button variant="ghost" className="font-black text-[10px] uppercase text-slate-500 hover:text-primary" onClick={() => toast({ title: "Diagnostic Sync", description: `Loading technical dump for ${rma.id}...` })}>
-                      Diagnostics
-                    </Button>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </CardContent>
             </Card>
             <div className="lg:col-span-4 space-y-6">
-              <Card className="border-slate-200/60 bg-slate-50/50 shadow-sm">
-                <CardHeader>
-                  <CardTitle className="text-lg font-bold text-slate-900">Global Service Metrics</CardTitle>
+              <Card className="border-slate-200/60 bg-white shadow-sm overflow-hidden">
+                <CardHeader className="bg-slate-50/50 border-b py-4">
+                  <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-500">SLA Distribution</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-8">
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-[10px] font-black text-slate-500 uppercase tracking-widest">
-                      <span>AVERAGE REPAIR TURNAROUND</span>
-                      <span className="text-primary">3.8 DAYS</span>
-                    </div>
-                    <Progress value={88} className="h-1.5 bg-slate-200" />
+                <CardContent className="pt-8">
+                  <div className="h-[240px] w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={[
+                            { name: 'Met', value: 88 },
+                            { name: 'At Risk', value: 12 },
+                          ]}
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={60}
+                          outerRadius={80}
+                          paddingAngle={5}
+                          dataKey="value"
+                        >
+                          <Cell fill="hsl(var(--success))" />
+                          <Cell fill="hsl(var(--warning))" />
+                        </Pie>
+                        <RechartsTooltip />
+                      </PieChart>
+                    </ResponsiveContainer>
                   </div>
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-[10px] font-black text-slate-500 uppercase tracking-widest">
-                      <span>GLOBAL CSAT SCORE</span>
-                      <span className="text-emerald-600">4.94 / 5.0</span>
+                </CardContent>
+              </Card>
+              <Card className="border-slate-200/60 bg-slate-900 text-white shadow-xl rounded-2xl">
+                <CardContent className="p-6">
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 mb-4">Service Excellence</h3>
+                  <div className="space-y-6">
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-[9px] font-black uppercase tracking-widest">
+                        <span>REPAIR TURNAROUND</span>
+                        <span className="text-primary">3.8 DAYS</span>
+                      </div>
+                      <Progress value={88} className="h-1 bg-white/10" />
                     </div>
-                    <Progress value={98} className="h-1.5 bg-slate-200" />
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-[9px] font-black uppercase tracking-widest">
+                        <span>CSAT SCORE</span>
+                        <span className="text-emerald-500">4.94/5.0</span>
+                      </div>
+                      <Progress value={98} className="h-1 bg-white/10" />
+                    </div>
                   </div>
-                  <Button className="w-full font-black text-[11px] uppercase tracking-widest py-6 bg-primary text-white shadow-xl hover:bg-primary/90" onClick={() => toast({ title: "Ticket Created", description: "Support engineers have been notified." })}>
-                    Open Engineering Ticket
-                  </Button>
                 </CardContent>
               </Card>
             </div>
