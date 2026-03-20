@@ -17,6 +17,14 @@ import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { 
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { 
   BarChart, 
   Bar, 
   XAxis, 
@@ -46,7 +54,8 @@ import {
   User as UserIcon,
   Loader2 as LoaderIcon,
   Wrench as RepairIcon,
-  Globe as GlobeIcon
+  Globe as GlobeIcon,
+  Database as MasterIcon
 } from "lucide-react";
 
 export default function FactoryIQPortal() {
@@ -100,8 +109,8 @@ export default function FactoryIQPortal() {
     });
     
     setTimeout(() => {
-      const headers = ["Material #", "Name", "Status", "Category", "On-Hand"];
-      const rows = SUPPLY_CHAIN.map(item => [item.id, item.name, item.status, item.category, item.stock]);
+      const headers = ["Material #", "Name", "Status", "Category", "On-Hand", "Value ($)"];
+      const rows = SUPPLY_CHAIN.map(item => [item.id, item.name, item.status, item.category, item.stock, item.value]);
       const csvContent = [headers, ...rows].map(e => e.join(",")).join("\n");
       
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -134,10 +143,10 @@ export default function FactoryIQPortal() {
   if (!isLoggedIn) {
     return (
       <div className="h-screen w-full flex bg-white overflow-hidden font-body relative">
-        {/* Left Pane: Branding - Light Decent Proportions */}
+        {/* Left Pane: Branding - Balanced Decent Proportions */}
         <div className="hidden lg:flex w-[50%] bg-slate-50 items-center justify-center relative overflow-hidden border-r border-slate-100">
           <div className="absolute inset-0">
-             {/* Dynamic Subtle Neural Background */}
+             {/* Dynamic Subtle Neural Background - Decent Professional Colors */}
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-white to-primary/5 opacity-80" />
             <div className="absolute top-[-10%] left-[-10%] size-[500px] rounded-full bg-primary/5 blur-[120px] animate-pulse-subtle" />
             
@@ -516,9 +525,46 @@ export default function FactoryIQPortal() {
                     <Button variant="outline" size="sm" className="font-bold" onClick={handleExportSupplyChain}>
                       <DownloadIcon className="size-3.5 mr-2" /> Export CSV
                     </Button>
-                    <Button size="sm" className="font-bold bg-primary shadow-md shadow-primary/20" onClick={() => toast({ title: "Material Portal", description: "Accessing Enterprise Material Master..." })}>
-                      Manage Master
-                    </Button>
+                    
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <Button size="sm" className="font-bold bg-primary shadow-md shadow-primary/20">
+                          <MasterIcon className="size-3.5 mr-2" /> Manage Master
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+                        <DialogHeader>
+                          <DialogTitle className="font-headline font-bold text-2xl">Enterprise Material Master</DialogTitle>
+                          <DialogDescription>Comprehensive inventory ledger with expanded site-specific data nodes.</DialogDescription>
+                        </DialogHeader>
+                        <div className="py-4">
+                          <Table>
+                            <TableHeader>
+                              <TableRow className="bg-slate-50">
+                                <TableHead className="font-black text-[10px] uppercase">Part #</TableHead>
+                                <TableHead className="font-black text-[10px] uppercase">Description</TableHead>
+                                <TableHead className="font-black text-[10px] uppercase">Warehouse</TableHead>
+                                <TableHead className="font-black text-[10px] uppercase">Lead Time</TableHead>
+                                <TableHead className="font-black text-[10px] uppercase">Min Stock</TableHead>
+                                <TableHead className="font-black text-[10px] uppercase">Last Audit</TableHead>
+                              </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                              {SUPPLY_CHAIN.map(item => (
+                                <TableRow key={item.id} className="text-xs">
+                                  <TableCell className="font-mono font-bold text-primary">{item.id}</TableCell>
+                                  <TableCell className="font-bold">{item.name}</TableCell>
+                                  <TableCell className="font-medium text-slate-500">{item.location}</TableCell>
+                                  <TableCell className="font-medium">{item.leadTime}</TableCell>
+                                  <TableCell className="font-mono font-bold">{item.minStock}</TableCell>
+                                  <TableCell className="font-medium text-slate-500">{item.lastAudit}</TableCell>
+                                </TableRow>
+                              ))}
+                            </TableBody>
+                          </Table>
+                        </div>
+                      </DialogContent>
+                    </Dialog>
                   </div>
                 </div>
                 <Table>
@@ -532,7 +578,7 @@ export default function FactoryIQPortal() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {SUPPLY_CHAIN.map(item => (
+                    {SUPPLY_CHAIN.slice(0, 8).map(item => (
                       <TableRow key={item.id} className="hover:bg-slate-50/80 transition-colors">
                         <TableCell className="font-mono text-[10px] font-black text-primary">{item.id}</TableCell>
                         <TableCell className="font-bold text-slate-800 text-xs font-body">{item.name}</TableCell>

@@ -38,6 +38,8 @@ export interface SupplyItem {
   leadTime: string;
   category: 'Electronic' | 'Mechanical' | 'Assembly';
   value: number;
+  minStock: number;
+  lastAudit: string;
 }
 
 export interface RMAItem {
@@ -49,13 +51,13 @@ export interface RMAItem {
   priority: 'High' | 'Normal';
 }
 
-export const generateProductionData = (points: number = 36): ProductionMetric[] => {
+export const generateProductionData = (points: number = 48): ProductionMetric[] => {
   const data: ProductionMetric[] = [];
   const now = new Date();
   
   for (let i = points - 1; i >= 0; i--) {
     const time = new Date(now.getTime() - i * 3600000);
-    const isAnomaly = i === 5 || i === 12 || i === 28;
+    const isAnomaly = i === 5 || i === 12 || i === 28 || i === 42;
     
     data.push({
       timestamp: time.toISOString(),
@@ -83,8 +85,6 @@ export const PROGRAMS: Program[] = [
   { id: 'PRJ-24-010', name: 'Subsea Fiber Module', health: 'Green', status: 'NPI Phase', milestone: 'Pressure Test', site: 'Bergen, NO', owner: 'Erik Solbakken', progress: 52, phase: 'NPI' },
   { id: 'PRJ-24-011', name: 'Autonomous Tractor Brain', health: 'Yellow', status: 'Production', milestone: 'Field Trial', site: 'Des Moines, IA', owner: 'Bethany Miller', progress: 91, phase: 'Production' },
   { id: 'PRJ-24-012', name: 'Smart Grid Monitor', health: 'Green', status: 'NPI Phase', milestone: 'UAT', site: 'Chicago, IL', owner: 'Chris Evans', progress: 77, phase: 'NPI' },
-  { id: 'PRJ-24-013', name: 'Deep Sea Sonar X', health: 'Green', status: 'Production', milestone: 'Scale Out', site: 'Seattle, WA', owner: 'Anna Scott', progress: 98, phase: 'Production' },
-  { id: 'PRJ-24-014', name: 'Bio-Metric Scanner', health: 'Yellow', status: 'R&D', milestone: 'Seed Testing', site: 'Boston, MA', owner: 'Tom Hardy', progress: 33, phase: 'R&D' },
 ];
 
 export const QUALITY_EVENTS: QualityEvent[] = [
@@ -101,16 +101,18 @@ export const QUALITY_EVENTS: QualityEvent[] = [
 ];
 
 export const SUPPLY_CHAIN: SupplyItem[] = [
-  { id: 'IC-7742', name: 'Microprocessor 5nm', stock: 12540, status: 'Active', location: 'Wh-A1', leadTime: '12 weeks', category: 'Electronic', value: 850000 },
-  { id: 'CAP-221', name: 'Tantalum Capacitor', stock: 450, status: 'EOL', location: 'Wh-C4', leadTime: '24 weeks', category: 'Electronic', value: 12000 },
-  { id: 'CON-991', name: 'Gold Connector Pins', stock: 850, status: 'LTB', location: 'Wh-B2', leadTime: '8 weeks', category: 'Assembly', value: 45000 },
-  { id: 'MCH-001', name: 'Aluminium Chassis V4', stock: 3200, status: 'Active', location: 'Wh-D1', leadTime: '6 weeks', category: 'Mechanical', value: 240000 },
-  { id: 'RES-104', name: 'Precision Resistor Pack', stock: 54000, status: 'Active', location: 'Wh-A2', leadTime: '4 weeks', category: 'Electronic', value: 54000 },
-  { id: 'PCB-552', name: 'High-Density Interconnect', stock: 1200, status: 'Active', location: 'Wh-E1', leadTime: '5 weeks', category: 'Assembly', value: 180000 },
-  { id: 'BAT-112', name: 'Li-Ion Cell Module', stock: 8900, status: 'Active', location: 'Wh-F2', leadTime: '10 weeks', category: 'Electronic', value: 1200000 },
-  { id: 'THM-009', name: 'Advanced Heat Sink', stock: 2100, status: 'Active', location: 'Wh-D3', leadTime: '3 weeks', category: 'Mechanical', value: 65000 },
-  { id: 'SCR-330', name: 'Titanium Fastener Kit', stock: 15400, status: 'Active', location: 'Wh-D4', leadTime: '2 weeks', category: 'Mechanical', value: 32000 },
-  { id: 'FAN-102', name: 'Industrial Cooling Fan', stock: 600, status: 'Active', location: 'Wh-D5', leadTime: '4 weeks', category: 'Mechanical', value: 28000 },
+  { id: 'IC-7742', name: 'Microprocessor 5nm', stock: 12540, status: 'Active', location: 'Wh-A1', leadTime: '12 weeks', category: 'Electronic', value: 850000, minStock: 5000, lastAudit: '2024-01-15' },
+  { id: 'CAP-221', name: 'Tantalum Capacitor', stock: 450, status: 'EOL', location: 'Wh-C4', leadTime: '24 weeks', category: 'Electronic', value: 12000, minStock: 1000, lastAudit: '2024-02-20' },
+  { id: 'CON-991', name: 'Gold Connector Pins', stock: 850, status: 'LTB', location: 'Wh-B2', leadTime: '8 weeks', category: 'Assembly', value: 45000, minStock: 2000, lastAudit: '2024-03-01' },
+  { id: 'MCH-001', name: 'Aluminium Chassis V4', stock: 3200, status: 'Active', location: 'Wh-D1', leadTime: '6 weeks', category: 'Mechanical', value: 240000, minStock: 1500, lastAudit: '2023-12-10' },
+  { id: 'RES-104', name: 'Precision Resistor Pack', stock: 54000, status: 'Active', location: 'Wh-A2', leadTime: '4 weeks', category: 'Electronic', value: 54000, minStock: 20000, lastAudit: '2024-02-28' },
+  { id: 'PCB-552', name: 'High-Density Interconnect', stock: 1200, status: 'Active', location: 'Wh-E1', leadTime: '5 weeks', category: 'Assembly', value: 180000, minStock: 800, lastAudit: '2024-01-22' },
+  { id: 'BAT-112', name: 'Li-Ion Cell Module', stock: 8900, status: 'Active', location: 'Wh-F2', leadTime: '10 weeks', category: 'Electronic', value: 1200000, minStock: 2000, lastAudit: '2024-03-05' },
+  { id: 'THM-009', name: 'Advanced Heat Sink', stock: 2100, status: 'Active', location: 'Wh-D3', leadTime: '3 weeks', category: 'Mechanical', value: 65000, minStock: 1000, lastAudit: '2024-02-14' },
+  { id: 'SCR-330', name: 'Titanium Fastener Kit', stock: 15400, status: 'Active', location: 'Wh-D4', leadTime: '2 weeks', category: 'Mechanical', value: 32000, minStock: 5000, lastAudit: '2024-03-10' },
+  { id: 'FAN-102', name: 'Industrial Cooling Fan', stock: 600, status: 'Active', location: 'Wh-D5', leadTime: '4 weeks', category: 'Mechanical', value: 28000, minStock: 400, lastAudit: '2024-02-05' },
+  { id: 'OPT-441', name: 'Fiber Optic Transceiver', stock: 2400, status: 'Active', location: 'Wh-E3', leadTime: '7 weeks', category: 'Electronic', value: 540000, minStock: 1200, lastAudit: '2024-03-12' },
+  { id: 'BRK-882', name: 'Steel Mounting Bracket', stock: 890, status: 'Active', location: 'Wh-D6', leadTime: '3 weeks', category: 'Mechanical', value: 14000, minStock: 1000, lastAudit: '2024-01-30' },
 ];
 
 export const LINE_STATUSES = [
